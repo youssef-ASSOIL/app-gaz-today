@@ -1,0 +1,89 @@
+<dialog id="bonDlg" aria-labelledby="bonT">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 id="bonT" style="margin:0" data-i="bonPrev"></h2><button class="btn s" type="button" id="bonC" data-i="close"></button></div>
+<div id="bonPrev"></div>
+<div class="exs"><label class="f" style="flex-direction:row;align-items:center;gap:10px;color:var(--ink)"><span data-i="copies"></span><select id="nCop" style="width:90px"><option>1</option><option selected>2</option><option>3</option></select></label>
+<label class="f" style="flex-direction:row;align-items:center;gap:10px;color:var(--ink)"><span data-i="bonLang"></span><select id="bonLang" style="width:140px"><option value="fr">Français</option><option value="ar">العربية</option></select></label></div>
+<p id="bonMsg" style="margin:0 0 10px;font-size:13.5px;color:var(--mute)"></p>
+<button class="btn p" type="button" id="bonDl" style="width:100%" data-i="dlPdf"></button>
+<button class="btn" type="button" id="bonPr" style="width:100%;margin-top:8px" data-i="printNow"></button>
+</dialog>
+<dialog id="crDlg" aria-labelledby="cpT">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 id="cpT" style="margin:0" data-i="cpBtn"></h2><button class="btn s" type="button" id="cpC" data-i="close"></button></div>
+<div class="fbar" style="margin-bottom:14px">
+<label class="f"><span data-i="cpScope"></span><select id="cpScope"></select></label>
+<label class="f" id="cpWLiv"><span data-i="livreur"></span><select id="cpLiv"></select></label>
+<label class="f" id="cpWCli" style="flex:2 1 200px"><span data-i="client"></span><input id="cpCli" list="clientsList" data-ip="cliPh2"></label>
+<label class="f" id="cpWMois"><span data-i="mois"></span><input type="month" id="cpMois"></label>
+<label class="f" style="flex:2 1 200px"><span data-i="cpStat"></span><select id="cpStat"></select></label>
+<label class="f"><span data-i="bonLang"></span><select id="cpLang"><option value="fr">Français</option><option value="ar">العربية</option></select></label>
+<label class="f" style="flex:0 1 110px"><span data-i="copies"></span><select id="cpN"><option selected>1</option><option>2</option><option>3</option></select></label>
+</div>
+<div id="cpPrev"></div>
+<p id="cpMsg" style="margin:12px 0 10px;font-size:13.5px;color:var(--mute)"></p>
+<button class="btn p" type="button" id="cpDl" style="width:100%" data-i="dlPdf"></button>
+<button class="btn" type="button" id="cpPr" style="width:100%;margin-top:8px" data-i="printNow"></button>
+</dialog>
+<div id="printHost" aria-hidden="true"></div>
+<dialog id="vdDlg" aria-labelledby="vdT">
+<h2 id="vdT" data-i="mvT"></h2>
+<div class="fbar">
+<label class="f"><span data-i="date"></span><input type="date" id="vdDate"></label>
+<label class="f"><span data-i="nature"></span><select id="vdK"></select></label>
+<label class="f" style="flex:2 1 200px"><span data-i="client"></span><input id="vdCli" list="clientsList" autocomplete="off"></label>
+<label class="f"><span data-i="taille"></span><select id="vdTy"></select></label>
+<label class="f"><span data-i="qte"></span><input type="number" id="vdQ" min="1" step="1" inputmode="numeric"></label>
+<label class="f"><span data-i="livreur"></span><select id="vdLiv"></select></label>
+<label class="f"><span data-i="camion"></span><select id="vdCam"></select></label>
+</div>
+<p id="vdMsg" class="warn" hidden></p>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button class="btn" type="button" id="vdCancel" data-i="cancel"></button><button class="btn p" type="button" id="vdSave" data-i="saveMv"></button></div>
+</dialog>
+<dialog id="etDlg" aria-labelledby="etT">
+<h2 id="etT" data-i="eMvNew"></h2>
+<div class="fbar">
+<label class="f" style="flex:2 1 220px"><span data-i="nature"></span><select id="etK"></select></label>
+<label class="f"><span data-i="date"></span><input type="date" id="etDate"></label>
+<label class="f" id="wEtPart"><span data-i="partenaire"></span><select id="etPart"></select></label>
+<label class="f" id="wEtBr"><span data-i="marque"></span><select id="etBr"></select></label>
+<label class="f" id="wEtSz"><span data-i="taille"></span><select id="etSz"></select></label>
+<label class="f" id="wEtQ"><span id="etQL" data-i="qte"></span><input type="number" id="etQ" min="0" step="1" inputmode="numeric"></label>
+<label class="f" id="wEtPrix"><span data-i="prixU"></span><input type="number" id="etPrix" min="0" step="0.01" inputmode="decimal"></label>
+<label class="f" id="wEtM"><span data-i="montantAv"></span><input type="number" id="etM" step="0.01" inputmode="decimal"></label>
+<label class="f" id="wEtLiv"><span data-i="livreur"></span><select id="etLiv"></select></label>
+</div>
+<p id="etInfo" class="note" style="margin:10px 0 0"></p>
+<p id="etMsg" class="warn" hidden></p>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button class="btn" type="button" id="etCancel" data-i="cancel"></button><button class="btn p" type="button" id="etSave" data-i="saveMv"></button></div>
+</dialog>
+<dialog id="rpDlg" aria-labelledby="rpT">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 id="rpT" style="margin:0"></h2><button class="btn s" type="button" id="rpC" data-i="close"></button></div>
+<div class="fbar" id="rpOpts" style="margin-bottom:10px"></div>
+<div class="fbar" style="margin-bottom:14px"><label class="f"><span data-i="bonLang"></span><select id="rpLang"><option value="fr">Français</option><option value="ar">العربية</option></select></label><label class="f" style="flex:0 1 110px"><span data-i="copies"></span><select id="rpN"><option selected>1</option><option>2</option><option>3</option></select></label></div>
+<div id="rpPrev"></div>
+<p id="rpMsg" style="margin:12px 0 10px;font-size:13.5px;color:var(--mute)"></p>
+<button class="btn p" type="button" id="rpDl" style="width:100%" data-i="dlPdf"></button>
+<button class="btn" type="button" id="rpPr" style="width:100%;margin-top:8px" data-i="printNow"></button>
+</dialog>
+<dialog id="btDlg" aria-labelledby="btT">
+<h2 id="btT" data-i="btDlgT"></h2>
+<div class="fbar">
+<label class="f"><span data-i="nature"></span><select id="btK"></select></label>
+<label class="f"><span data-i="date"></span><input type="date" id="btDate"></label>
+<label class="f" id="wBtLiv"><span data-i="livreur"></span><select id="btLiv"></select></label>
+<label class="f" id="wBtTy"><span data-i="taille"></span><select id="btTy"></select></label>
+<label class="f" id="wBtQ"><span data-i="qte"></span><input type="number" id="btQ" min="0" step="1" inputmode="numeric"></label>
+<label class="f" id="wBtM"><span id="btML"></span><input type="number" id="btM" min="0" step="0.01" inputmode="decimal"></label>
+</div>
+<div id="wBtE" class="fbar" style="margin-top:10px"></div>
+<p id="btInfo" class="note" style="margin:10px 0 0"></p>
+<p class="note" style="margin:6px 0 0" data-i="manualNote"></p>
+<p id="btMsg" class="warn" hidden></p>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button class="btn" type="button" id="btCancel" data-i="cancel"></button><button class="btn p" type="button" id="btSave" data-i="saveMv"></button></div>
+</dialog>
+<dialog id="skDlg" aria-labelledby="skT">
+<h2 id="skT"></h2>
+<div id="skBody"></div>
+<p id="skInfo" class="note" style="margin:10px 0 0"></p>
+<p id="skMsg" class="warn" hidden></p>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button class="btn" type="button" id="skCancel" data-i="cancel"></button><button class="btn p" type="button" id="skSave" data-i="saveMv"></button></div>
+</dialog>

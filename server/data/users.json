@@ -1,0 +1,108 @@
+[
+ {
+  "id": "u1",
+  "username": "admin",
+  "nom": "Administrateur",
+  "role": "admin",
+  "pw": "0774afe9554aa40f010b58c1d7cf093a:3e7377977a58203fcb4324520dd763cb9d17360c68c9e45bfd60c855987a70a714f7d803cabacebf700b1930bab8692a26842d4fb26f3f24e53e2bea5d1e7de7",
+  "v": 1,
+  "actif": true,
+  "cree": "2026-11-27T14:07:31.814Z"
+ },
+ {
+  "id": "u2",
+  "username": "azzouz",
+  "nom": "Azzouz",
+  "role": "livreur",
+  "sid": "L001",
+  "camion": "",
+  "pw": "2def17bb6b6fc5010e5519164f99aca2:a6f5c21973c3183cb205c0b8e7c9b8fcc63b5c9942580a3a5fd549eb8306d7dc7ee7f20710da0a6441446f7beaebbc9d47ec8e7e943b96e245e5f8c19a0e9129",
+  "v": 1,
+  "actif": true,
+  "cree": "2026-11-27T14:25:00.000Z"
+ },
+ {
+  "id": "u3",
+  "username": "younes",
+  "nom": "Younes",
+  "role": "livreur",
+  "sid": "L002",
+  "camion": "7218-A-45",
+  "pw": "5e6f6616f36e5d53bf852fef0b672660:c08faaf6f918a79d1cc763d08c346ef80f43f3c65b056808b67c29cb2b74e9b94a5ff18f66e32d7c89dadf33e5cecea45a09dc123e9d6ca753b962735fe14c3c",
+  "v": 2,
+  "actif": true,
+  "cree": "2026-11-27T14:25:00.000Z"
+ },
+ {
+  "id": "u4",
+  "username": "chater",
+  "nom": "Chater",
+  "role": "livreur",
+  "sid": "L003",
+  "camion": "8027-A-17",
+  "pw": "84e59d8464d63d54b42d172e1c3110e5:2ee4a6e16671c66dd3513f30a52cfc9e4b4ed236ef9af769d58bf3ac6c17d0d5cee6d68097f4e7bcc700ecab106ed7242e6729747b23f188925c1a9fdf27df49",
+  "v": 1,
+  "actif": true,
+  "cree": "2026-11-27T14:25:00.000Z"
+ },
+ {
+  "id": "u5",
+  "username": "nhili",
+  "nom": "Nhili",
+  "role": "livreur",
+  "sid": "L004",
+  "camion": "10793-A-17",
+  "pw": "38f2b1d8782b7bd52290c040c8a02af8:ad52656028ee4c2b4c269911a2b8f96078e89d23dc48e97f4f7bbeeb6ea8c31c8182ea9bc1d5d3ad92b5711690237e2107c8df2f90901fae30bb0a068c4c4558",
+  "v": 1,
+  "actif": true,
+  "cree": "2026-11-27T14:25:00.000Z"
+ },
+ {
+  "id": "u6",
+  "username": "jamai",
+  "nom": "Jamai",
+  "role": "livreur",
+  "sid": "L005",
+  "camion": "36130-A-15",
+  "pw": "ef4a852aa84622d3c3df497a9bb207e8:0a7839c4c40cf130db31cd0b8a884fc55694f9e625dbdfa803b5a293cc9f51c1d49b1584b5cf42ed3490837ec73534c085c42abfcc0fa7a2bc4b8689bf4790ca",
+  "v": 1,
+  "actif": true,
+  "cree": "2026-11-27T14:25:00.000Z"
+ },
+ {
+  "id": "u7",
+  "username": "redouane",
+  "nom": "Redouane",
+  "role": "livreur",
+  "sid": "L006",
+  "camion": "4555-A-17",
+  "pw": "15d68d482eb1a064b8dafb74095f7e7c:39213ab2edd61ee3560771a99d217bee99a9f89cbc26c18385ec84eebbb027993c11f67dddc9897553c9c77135c898559e94cee3f05ebcbd26c33c90de75453e",
+  "v": 1,
+  "actif": true,
+  "cree": "2026-11-27T14:25:00.000Z"
+ },
+ {
+  "id": "u8",
+  "username": "brahim",
+  "nom": "Brahim remoque",
+  "role": "remorque",
+  "sid": "L007",
+  "camion": "46789-B-8",
+  "pw": "cda40ec41e4d908ff0926d5981880304:00beaa6bdebbebf9520df391c5c1ac2163ded7881a5617ecfebe885f9754854cf13730c6e20e28b7c48c0977a7b117452c90697dec50327dec480de0b14db3cc",
+  "v": 3,
+  "actif": true,
+  "cree": "2026-11-27T14:25:00.000Z"
+ },
+ {
+  "id": "u9",
+  "username": "med",
+  "nom": "Mohamed fangour",
+  "role": "remorque",
+  "sid": "L008",
+  "camion": "10194-A-18",
+  "pw": "c1a94619ad116350359a8cd4767f4df9:30d667fc284eeba50995f2e737b1f044e824f1049272f5ab54a5f72c13c554d116c89b133cfead6c02f177999d42229eea5f7176da3c3abf85409cc9bfb3aa93",
+  "v": 3,
+  "actif": true,
+  "cree": "2026-11-27T14:25:00.000Z"
+ }
+]

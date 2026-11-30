@@ -1,0 +1,16 @@
+{
+  "name": "app-gaz-today",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GazToday — comptabilité des tournées (React + Express)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c red,blue \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "prestart": "npm run build",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

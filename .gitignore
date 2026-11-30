@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+server/data/uploads/
+server/data/backups/
+server/data/secret.key
+.env
+.DS_Store
