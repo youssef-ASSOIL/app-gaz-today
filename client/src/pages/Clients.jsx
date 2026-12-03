@@ -1,6 +1,60 @@
 import { useState } from 'react';
 import * as E from '../engine/engine.js';
 import { t, fm, Num, Kpi, Btn, Pill, EmptyRow, Count, Lk, useForce } from '../components/ui.jsx';
+import { activityMap, inactifs, daysSince, waLink } from '../components/cliActivity.js';
+
+Object.assign(E.I18N.fr, {
+  inT: 'Clients qui n’achètent plus', inSub: 'Clients actifs sans aucune opération depuis', inJ: 'jours', inNone: 'Aucun client inactif sur cette durée. 👍',
+  inLast: 'Dernière opération', inIl: 'il y a {n} j', inZone: 'Zone', inAppel: 'Appeler', inWa: 'WhatsApp',
+  inNote: 'Basé sur les opérations où le client est nommé (crédits, vides, dépôt, ventes de bouteilles, fer9). Le gaz vendu en tournée sans nom de client n’est pas compté.',
+  inWaMsg: 'Salam {n}, c’est GazToday. Vous avez besoin de gaz ? On vous livre aujourd’hui. Merci 🙏',
+  acLast: 'Dernière opération', acN30: 'Opérations (30 j)', acJamais: 'jamais',
+});
+Object.assign(E.I18N.ar, {
+  inT: 'الكليان اللي غبرو', inSub: 'كليان نشيطين ما دارو حتى عملية من', inJ: 'يوم', inNone: 'ما كاين حتى كليان غابر فـ هاد المدة. 👍',
+  inLast: 'آخر عملية', inIl: 'هادي {n} يوم', inZone: 'الحومة', inAppel: 'عيط', inWa: 'واتساب',
+  inNote: 'محسوب من العمليات اللي فيها سمية الكليان (الكريدي، الخاوي، الديبو، بيع البوطات، الفرق). الغاز المبيوع فـ الجولة بلا سمية ما كيتحسبش.',
+  inWaMsg: 'السلام {n}، معاك GazToday. واش محتاج الغاز؟ نوصلوه ليك اليوم. شكرا 🙏',
+  acLast: 'آخر عملية', acN30: 'العمليات (30 يوم)', acJamais: 'عمرو',
+});
+
+function Inactifs({ onOpen }) {
+  const [j, setJ] = useState(21);
+  const L = inactifs(j);
+  return (
+    <section className="card">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+        <h2 style={{ margin: 0 }}>{t('inT')} <Count n={L.length} /></h2>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <span className="note" style={{ margin: 0 }}>{t('inSub')}</span>
+          <div className="seg">{[14, 21, 30, 60].map((n) => <button type="button" key={n} aria-pressed={j === n} onClick={() => setJ(n)}>{n} {t('inJ')}</button>)}</div>
+        </div>
+      </div>
+      {L.length ? (
+        <div className="scroll" style={{ marginTop: 12 }}><table>
+          <thead><tr><th className="l">{t('idL')}</th><th className="l">{t('nomL')}</th><th className="l">{t('inLast')}</th><th>{t('soldeCr')}</th><th className="l">{t('telL')}</th></tr></thead>
+          <tbody>
+            {L.slice(0, 200).map(({ c, a, j: n }) => {
+              const s = E.cliSummary(c), wa = waLink(c.tel, t('inWaMsg').replace('{n}', c.nom));
+              return (
+                <tr key={c.id}>
+                  <td className="l"><span className="idb">{E.cliCode(c)}</span></td>
+                  <td className="l"><Lk onClick={() => onOpen(c.id)}>{c.nom}</Lk></td>
+                  <td className="l"><b style={{ color: n >= 45 ? 'var(--redt)' : n >= 30 ? 'light-dark(#B45F06,#FFB85C)' : 'inherit' }}>{t('inIl').replace('{n}', n)}</b> <small style={{ color: 'var(--mute)' }}><Num>{E.dfr(a.last)}</Num></small></td>
+                  <td><Num>{fm(s.solde)}</Num></td>
+                  <td className="l" style={{ whiteSpace: 'nowrap' }}>
+                    {c.tel ? <><a className="cta tel" href={'tel:' + c.tel.replace(/\s/g, '')}>📞 {t('inAppel')}</a> {wa && <a className="cta wa" href={wa} target="_blank" rel="noopener noreferrer">💬 {t('inWa')}</a>}</> : <span style={{ color: 'var(--mute)' }}>—</span>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table></div>
+      ) : <p className="note">{t('inNone')}</p>}
+      <p className="note" style={{ marginBottom: 0 }}>{t('inNote')}</p>
+    </section>
+  );
+}
 
 const KCLS = { crA: 'pa', crR: 'pr2', vd_laisse: 'pa', vd_recup: 'pr2', vd_pleine: 'po', f9: 'po', am: 'po' };
 
@@ -41,7 +95,7 @@ function ClientForm({ c, onDone }) {
 export default function Clients() {
   const force = useForce();
   const [q, setQ] = useState('');
-  const [sel, setSel] = useState('');
+  const [sel, setSel] = useState(() => { const v = sessionStorage.getItem('gt_open_client'); if (v) sessionStorage.removeItem('gt_open_client'); return v || ''; });
   const [form, setForm] = useState(null); // null | 'new' | client
   const [into, setInto] = useState('');
   const clients = E.getClients();
@@ -53,6 +107,8 @@ export default function Clients() {
   const cur = E.cliById(sel);
   const cs = cur && E.cliSummary(cur);
   const H = cur ? E.cliHistory(cur) : [];
+  const AM = activityMap(), ac = cur ? AM.get(cur.id) : null;
+  const n30 = ac ? ac.dates.filter((d) => daysSince(d) <= 30).length : 0;
   const ty = (i) => E.typL(E.TYPES[i]);
   const merge = () => {
     const b = E.cliById(into);
@@ -85,7 +141,7 @@ export default function Clients() {
             <div>
               <h2 style={{ margin: 0 }}><span className="idb">{E.cliCode(cur)}</span> {cur.nom} {cur.actif === false && <Pill cls="po">{t('inactifL')}</Pill>}</h2>
               <div className="note" style={{ margin: '6px 0 0' }}>
-                {t('telL')} : {cur.tel || '—'} · {t('adrL')} : {cur.adr || '—'}{cur.note ? ' · ' + cur.note : ''}
+                {t('telL')} : {cur.tel ? <><a href={'tel:' + cur.tel.replace(/\s/g, '')}>{cur.tel}</a> {waLink(cur.tel) && <a className="cta wa" href={waLink(cur.tel)} target="_blank" rel="noopener noreferrer">💬 {t('inWa')}</a>}</> : '—'} · {t('adrL')} : {cur.adr || '—'}{cur.note ? ' · ' + cur.note : ''}
                 {(cur.alias || []).length > 0 && <> · {t('aliasL')} : {cur.alias.join(', ')}</>}
               </div>
             </div>
@@ -100,7 +156,9 @@ export default function Clients() {
             <Kpi label={t('soldeCr')} value={fm(cs.solde) + ' DH'} color={cs.solde > 0.009 ? 'var(--redt)' : 'var(--green)'} small={<>{t('accorde')} <Num>{fm(cs.a)}</Num> · {t('recouvre')} <Num>{fm(cs.r)}</Num></>} />
             <Kpi label={t('videsChez')} value={cs.vtot} small={E.VTY.filter((i) => cs.vt[i]).map((i) => cs.vt[i] + ' × ' + ty(i)).join(' · ') || '—'} />
             <Kpi label={t('f9Tot')} value={fm(cs.f9) + ' DH'} small={<><Num>{cs.f9n}</Num> {t('mvt')}</>} />
-            <Kpi label={t('amTot')} value={fm(cs.amm) + ' DH'} small={<><Num>{cs.amq}</Num> {t('qte').toLowerCase()}</>} />
+            {cs.amm > 0 && <Kpi label={t('amTot')} value={fm(cs.amm) + ' DH'} small={<><Num>{cs.amq}</Num> {t('qte').toLowerCase()}</>} />}
+            <Kpi label={t('acLast')} value={ac && ac.last ? t('inIl').replace('{n}', daysSince(ac.last)) : t('acJamais')} small={ac && ac.last ? E.dfr(ac.last) : ''} color={ac && daysSince(ac.last) >= 21 ? 'var(--redt)' : undefined} />
+            <Kpi label={t('acN30')} value={n30} />
           </div>
           <div className="fbar" style={{ marginTop: 14 }}>
             <label className="f" style={{ flex: '2 1 260px' }}><span>{t('mergeInto')}</span>
@@ -128,21 +186,23 @@ export default function Clients() {
         </section>
       )}
 
+      <Inactifs onOpen={(id) => { setSel(id); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+
       <section className="card"><h2><span>{t('tabCl')}</span> <Count n={shown.length} /></h2>
-        <div className="scroll"><table>
+        <div className="scroll"><table className="cards-sm">
           <thead><tr><th className="l">{t('idL')}</th><th className="l">{t('nomL')}</th><th className="l">{t('telL')}</th><th>{t('soldeCr')}</th><th>{t('videsChez')}</th><th>{t('f9Tot')}</th><th>{t('amTot')}</th><th>{t('lastAct')}</th><th>{t('statut')}</th></tr></thead>
           <tbody>
             {shown.length ? shown.slice(0, 400).map(({ c, s }) => (
-              <tr key={c.id}>
-                <td className="l"><span className="idb">{E.cliCode(c)}</span></td>
-                <td className="l"><Lk onClick={() => { setSel(c.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{c.nom}</Lk></td>
-                <td className="l">{c.tel || ''}</td>
-                <td><b style={{ color: s.solde > 0.009 ? 'var(--redt)' : 'inherit' }}><Num>{fm(s.solde)}</Num></b></td>
-                <td>{s.vtot ? <Num>{s.vtot}</Num> : ''}</td>
-                <td>{s.f9 ? <Num>{fm(s.f9)}</Num> : ''}</td>
-                <td>{s.amm ? <Num>{fm(s.amm)}</Num> : ''}</td>
-                <td>{s.last ? <Num>{E.dfr(s.last)}</Num> : '—'}</td>
-                <td>{c.actif === false ? <Pill cls="po">{t('inactifL')}</Pill> : <Pill cls="pr2">{t('actifL')}</Pill>}</td>
+              <tr key={c.id} className={s.solde > 0.009 ? 'has-cr' : ''}>
+                <td className="l c-id"><span className="idb">{E.cliCode(c)}</span></td>
+                <td className="l c-nom"><Lk onClick={() => { setSel(c.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{c.nom}</Lk></td>
+                <td className="l c-tel" data-l={t('telL')}>{c.tel ? <a href={'tel:' + c.tel.replace(/\s/g, '')} className="tel-l">{c.tel}</a> : ''}</td>
+                <td data-l={t('soldeCr')}>{s.solde > 0.009 ? <span className="bdg r"><Num>{fm(s.solde)}</Num></span> : <Num>{fm(s.solde)}</Num>}</td>
+                <td data-l={t('videsChez')}>{s.vtot ? <span className="bdg o"><Num>{s.vtot}</Num></span> : ''}</td>
+                <td data-l={t('f9Tot')}>{s.f9 ? <Num>{fm(s.f9)}</Num> : ''}</td>
+                <td data-l={t('amTot')}>{s.amm ? <Num>{fm(s.amm)}</Num> : ''}</td>
+                <td data-l={t('lastAct')}>{s.last ? <Num>{E.dfr(s.last)}</Num> : '—'}</td>
+                <td className="c-st">{c.actif === false ? <Pill cls="po">{t('inactifL')}</Pill> : <Pill cls="pr2">{t('actifL')}</Pill>}</td>
               </tr>
             )) : <EmptyRow cols={9} text={t('noC')} />}
           </tbody>

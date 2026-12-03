@@ -1,4 +1,5 @@
 import * as E from '../engine/engine.js';
+import { WithAv } from '../components/Visual.jsx';
 import { t, fm, Num, Kpi, Btn, Pill, EmptyRow, Count, PeriodFilter, Lk, useForce } from '../components/ui.jsx';
 
 export default function Credits() {
@@ -84,10 +85,10 @@ export default function Credits() {
                 <tr key={e.id}>
                   <td className="l"><Num>{E.dfr(e.date)}</Num></td>
                   <td className="l"><Lk onClick={() => goCli(e.client)}>{e.client}</Lk></td>
-                  <td className="l">{e.livreur || '—'}</td><td className="l">{e.camion || '—'}</td>
+                  <td className="l">{e.livreur ? <WithAv nom={e.livreur} size={24} /> : '—'}{e.pour ? <small style={{ display: 'block', color: 'var(--mute)' }}>{t('crPourL')} {e.pour}</small> : null}</td><td className="l">{e.camion || '—'}</td>
                   <td className="l"><Pill cls={e.k === 'accordé' ? 'pa' : 'pr2'}>{t(e.k === 'accordé' ? 'pAcc' : 'pRec')}</Pill></td>
                   <td>{e.q ? <Num>{e.q}</Num> : ''}</td><td>{e.dh ? <Num>{fm(e.dh)}</Num> : ''}</td>
-                  <td><b><Num>{fm(e.m)}</Num></b></td>
+                  <td><span className={'bdg ' + (e.k === 'accordé' ? 'r' : 'g')}><Num>{fm(e.m)}</Num></span></td>
                   {run && <td>{run[e.id] === undefined ? '—' : <Num>{fm(run[e.id])}</Num>}</td>}
                 </tr>
               )) : <EmptyRow cols={9} text={t('noM')} />}

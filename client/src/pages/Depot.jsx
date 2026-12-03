@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import * as E from '../engine/engine.js';
+import GardPanel from '../components/GardPanel.jsx';
 import { t, fm, Num, Kpi, Btn, Pill, EmptyRow, Count, PeriodFilter, useForce, signed } from '../components/ui.jsx';
 import ClientPicker from '../components/ClientPicker.jsx';
 import { FactureDialog, factOfDep, isFacturable, printFacture, pdfFacture, createFacture, clientInfo, factClients } from '../components/Facture.jsx';
@@ -115,6 +116,7 @@ export default function Depot() {
 
   return (
     <div className="wrap2">
+      <GardPanel only={['vente', 'credit']} />
       <OpForm onSaved={force} onFacture={setFacOps} />
       {facOps && <FactureDialog ops={facOps} onClose={() => setFacOps(null)} onDone={() => { setFacOps(null); setSel([]); force(); }} />}
       <section className="card">

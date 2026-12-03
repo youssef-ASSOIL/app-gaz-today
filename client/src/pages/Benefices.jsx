@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import * as E from '../engine/engine.js';
+import { gasoilMois } from './Gasoil.jsx';
 import { api } from '../api.js';
 import { fm, Num, Kpi, Btn, EmptyRow, useForce } from '../components/ui.jsx';
 
@@ -47,7 +48,8 @@ export default function Benefices() {
     const q = [0, 0, 0, 0, 0];
     c.g.forEach((x, i) => { q[i] = E.num(x.v) - E.num((t.gaz[i] || {}).d); });
     const brut = r2(q.reduce((a, v, i) => a + v * marge(i), 0));
-    const dep = r2(c.dep);
+    // bouteilles complètes données : le gaz (non payé) + l'emballage perdu sont des pertes
+    const dep = r2(c.dep + c.don + c.donE);
     const manque = c.ecart < -0.005 ? r2(-c.ecart) : 0;
     const eq = [0, 0, 0]; let ef = 0;
     (t.etr || []).forEach((x) => { const sz = +x.sz; if (eq[sz] !== undefined) eq[sz] += E.num(x.q); ef += E.num(x.m); });
@@ -64,7 +66,7 @@ export default function Benefices() {
   const retours = trips.filter((e) => e.status === 'recu' && inM(e.dateRet));
   const chgM = E.getChgs().filter((e) => inM(e.date));
   const salOuv = chgM.filter((e) => e.cat === 'salaire' && !remSids.has(e.sid));
-  const chgDep = chgM.filter((e) => !['salaire', 'primeRem', 'fournisseur'].includes(e.cat) && !['fournisseur', 'paie', 'remorque'].includes(e.src));
+  const chgDep = chgM.filter((e) => !['salaire', 'primeRem', 'fournisseur'].includes(e.cat) && !['fournisseur', 'paie', 'remorque', 'gasoil'].includes(e.src));
   const fpM = E.getFpays().filter((p) => inM(p.date));
   const fByF = new Map(); fpM.forEach((p) => { const f = E.getFours().find((x) => x.id === p.fid); const k = f ? f.nom : p.fid; fByF.set(k, r2((fByF.get(k) || 0) + N(p.m))); });
   const depM = E.getDeps().filter((e) => inM(e.date));
@@ -92,7 +94,7 @@ export default function Benefices() {
     { k: 'assurCam', l: 'Assurances des camions', man: true },
     { k: 'banque', l: 'Frais de banque', man: true },
     { k: 'tvaRev', l: 'Impôt sur le revenu', man: true },
-  ].map((c) => ({ ...c, v: c.man ? N(man[c.k]) : r2(c.v) }));
+  ].map((c) => (c.k === 'gasoil' && (man.gasoil === undefined || man.gasoil === '') ? { ...c, man: false, v: r2(gasoilMois(m)), d: 'page Gasoil (pleins saisis)' } : { ...c, v: c.man ? N(man[c.k]) : r2(c.v) }));
   const totCh = r2(CH.reduce((a, c) => a + c.v, 0));
   const net = r2(S('res') - totCh);
   // par camion

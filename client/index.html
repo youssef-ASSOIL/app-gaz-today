@@ -3,13 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/logo.webp">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0F5E8C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GazToday">
+<script>try{var th=localStorage.getItem('gt_theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+<style>
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#13679A,#0B3F63 70%);transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sp{display:grid;justify-items:center;gap:22px;animation:spIn .7s cubic-bezier(.2,.8,.2,1) both}
+#splash .lg{background:#fff;border-radius:22px;padding:18px 26px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#splash img{width:min(240px,62vw);display:block}
+#splash .bar{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+#splash .bar i{display:block;height:100%;width:40%;border-radius:4px;background:linear-gradient(90deg,#F7931E,#E63B2E);animation:spBar 1s ease-in-out infinite}
+#splash .sh{color:#F5D58A;font:700 18px 'Aref Ruqaa','Amiri',serif;opacity:.9}
+@keyframes spIn{from{opacity:0;transform:scale(.9) translateY(10px)}}
+@keyframes spBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){#splash .sp,#splash .bar i{animation:none}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@500;700;800&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <title>GazToday — Comptabilité</title>
 </head>
 <body>
-<div id="root"></div>
+<div id="splash" aria-hidden="true"><div class="sp"><div class="lg"><img src="/logo.webp" alt=""></div><div class="bar"><i></i></div><div class="sh">بسم الله الرحمن الرحيم</div></div></div>
+<script>try{if(sessionStorage.getItem('gt_splash'))document.getElementById('splash').remove();else sessionStorage.setItem('gt_splash','1')}catch(e){}</script>
+<div id="root"><div class="boot" aria-hidden="true"><div class="boot-side"><i class="sk w60"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk w80"></i><i class="sk"></i><i class="sk w70"></i></div><div class="boot-main"><i class="sk hd"></i><div class="boot-row"><i class="sk kp"></i><i class="sk kp"></i><i class="sk kp"></i><i class="sk kp"></i></div><i class="sk bl"></i><i class="sk bl2"></i></div></div></div>
+<style>
+.boot{display:flex;min-height:100vh;gap:24px;padding:20px;background:var(--bg,#F6F3EF)}
+.boot-side{width:220px;display:grid;align-content:start;gap:14px;padding-top:10px}
+.boot-main{flex:1;display:grid;align-content:start;gap:18px}
+.boot-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.sk{display:block;height:18px;border-radius:10px;background:linear-gradient(90deg,rgba(128,128,128,.12),rgba(128,128,128,.24),rgba(128,128,128,.12));background-size:200% 100%;animation:skA 1.2s ease-in-out infinite}
+.sk.w60{width:60%;height:36px}.sk.w80{width:80%}.sk.w70{width:70%}.sk.hd{height:54px;width:min(420px,80%);border-radius:16px}.sk.kp{height:96px;border-radius:18px}.sk.bl{height:220px;border-radius:22px}.sk.bl2{height:160px;border-radius:22px}
+@keyframes skA{to{background-position:-200% 0}}
+@media (max-width:900px){.boot-side{display:none}.boot{padding:12px}}
+</style>
 <!-- Éléments partagés avec le moteur (impressions PDF, mouvements, stock) -->
 <datalist id="clientsList"></datalist>
 <div id="gt-dialogs">

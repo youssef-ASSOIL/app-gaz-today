@@ -2,6 +2,8 @@ import { useReducer } from 'react';
 import * as E from '../engine/engine.js';
 
 export const t = (k, l) => E.tr(k, l);
+Object.assign(E.I18N.fr, { emptyTxt: 'Rien pour le moment' });
+Object.assign(E.I18N.ar, { emptyTxt: 'ما كاين والو دابا' });
 export const fm = E.fm;
 export const Num = ({ children }) => <span className="num">{children}</span>;
 export const useForce = () => useReducer((x) => x + 1, 0)[1];
@@ -22,7 +24,18 @@ export function Kpi({ label, value, small, dark, color, size }) {
 export const Pill = ({ cls, children }) => <span className={'pill ' + cls}>{children}</span>;
 
 export const EmptyRow = ({ cols, text = '—' }) => (
-  <tr><td colSpan={cols} className="empty">{text}</td></tr>
+  <tr><td colSpan={cols} className="empty empty-ill"><EmptyArt /><span>{text === '—' ? t('emptyTxt') : text}</span></td></tr>
+);
+// petite illustration : une bouteille de gaz et une loupe
+export const EmptyArt = () => (
+  <svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" className="eart">
+    <ellipse cx="60" cy="82" rx="40" ry="5" className="e-sh" />
+    <rect x="47" y="10" width="16" height="7" rx="2" className="e-cap" />
+    <path d="M40 30c0-6 5-10 11-10h8c6 0 11 4 11 10v42c0 5-4 8-8 8H48c-4 0-8-3-8-8z" className="e-body" />
+    <rect x="44" y="44" width="22" height="10" rx="3" className="e-lab" />
+    <circle cx="86" cy="50" r="13" className="e-lens" /><path d="M95 59l9 9" className="e-hd" />
+    <path d="M22 30l3 3M25 30l-3 3M98 18l2 2M100 18l-2 2" className="e-st" />
+  </svg>
 );
 
 export const DelBtn = ({ onClick, label = '×', title }) => (

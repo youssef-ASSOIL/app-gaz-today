@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { api, logout, uploadImage } from '../api.js';
 import './livreur.css';
+import { play, celebrate } from '../components/sound.js';
+import MsgBanner from './MsgBanner.jsx';
+import { colorOf } from '../components/Visual.jsx';
+import { UnitToggle } from './unit.js';
 import Icon from '../components/Icon.jsx';
 import { SIZES, SizeRow, Section, Money, num, today } from './LivreurApp.jsx';
 import BlScan from '../components/BlScan.jsx';
@@ -26,6 +30,7 @@ export default function RemorqueApp({ user }) {
   const [retFor, setRetFor] = useState(() => localStorage.getItem(D2 + '_for') || '');
   const [open, setOpen] = useState('vi');
   const [msg, setMsg] = useState(null);
+  useEffect(() => { if (!msg) return; if (msg.ko) play('err'); else if (msg.t.includes('✓')) { play('ok'); celebrate('✓ ' + (msg.t.includes('الجيرون') ? 'وصلات للجيرون' : '')); } }, [msg]);
   const [busy, setBusy] = useState(false);
   const [hist, setHist] = useState([]);
   const [ctx, setCtx] = useState(null);
@@ -77,12 +82,14 @@ export default function RemorqueApp({ user }) {
   const ST = (h) => (h.status === 'traitee' ? ['تحسبات ✓', 'st-ok'] : h.status === 'rejetee' ? ['ترفضات', 'st-ko'] : h.data && h.data.retour ? ['الرجوع تصيفط', 'st-w'] : h.status === 'depart' ? ['الخروج تأكد — باقي الرجوع', 'st-w'] : ['الخروج تصيفط', 'st-w']);
 
   return (
-    <div className="liv">
+    <div className="liv" style={{ '--me': colorOf(nom) }}>
       <header className="liv-top">
         <img src="/logo.webp" alt="GazToday" />
         <div className="who"><b>{nom}</b><small>الريموك — الجرف الملحة</small></div>
         <button type="button" className="out" onClick={logout}>خروج</button>
       </header>
+      <MsgBanner />
+      <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '0 2px 8px' }}><UnitToggle /></div>
 
       <nav className="liv-tabs">
         <button type="button" aria-pressed={view === 'dep'} onClick={() => go('dep')}>ورقة الخروج</button>

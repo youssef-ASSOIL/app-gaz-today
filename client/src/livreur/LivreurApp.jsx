@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { api, logout, uploadImage } from '../api.js';
 import './livreur.css';
+import { play, celebrate } from '../components/sound.js';
+import MsgBanner from './MsgBanner.jsx';
+import { useUnit, Amt, UnitToggle, UN, RY, other } from './unit.js';
+import Receipt from './Receipt.jsx';
+import Rappel from './Rappel.jsx';
+import { colorOf } from '../components/Visual.jsx';
 import Icon from '../components/Icon.jsx';
 
 /* Espace livreur — tout en darija, gros boutons, peu de texte.
@@ -29,7 +35,7 @@ const DEP = [
 ];
 const today = () => new Date().toISOString().slice(0, 10);
 const z = (n) => Array.from({ length: n }, () => '');
-const blank = () => ({ s: z(5), r: z(5), d: z(5), etr: z(3), etrM: z(3), el: [], cr: [], rec: [], dep: [], f9: [], am: [], ech: [], esp: '', pie: '', chq: '', vir: [], note: '' });
+const blank = () => ({ s: z(5), r: z(5), d: z(5), etr: z(3), etrM: z(3), el: [], cr: [], rec: [], vl: [], vr: [], dep: [], f9: [], am: [], dc: [], ech: [], esp: '', pie: '', chq: '', vir: [], note: '' });
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? n : 0; };
 const fm = (v) => num(v).toLocaleString('fr-MA', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const DRAFT = 'gt_liv_draft';
@@ -46,35 +52,37 @@ export function livCalc(d, T) {
   const f9 = d.f9.reduce((a, x) => a + num(x.m), 0);
   const ven = d.am.reduce((a, x) => a + (x.cr ? Math.min(num(x.av), num(x.q) * num(x.pu)) : num(x.q) * num(x.pu)), 0);
   const ech = d.ech.reduce((a, x) => a + num(x.p), 0);
+  // bouteilles complètes données sans paiement : le gaz n'est pas à remettre
+  const don = (d.dc || []).reduce((a, x) => a + num(x.q) * P(+x.ty || 0), 0);
   const etrM = (d.etrM || []).reduce((a, v) => a + num(v), 0) + (d.el || []).reduce((a, x) => a + num(x.m), 0);
-  const net = gaz - cred + rec - dep + f9 + ven + ech + etrM;
+  const net = gaz - cred + rec - dep + f9 + ven + ech + etrM - don;
   const vir = (d.vir || []).reduce((a, v) => a + num(v.m), 0);
   const donne = num(d.esp) + num(d.pie) + num(d.chq) + vir;
-  return { gaz, cred, rec, dep, f9, ven, ech, etrM, net, donne, reste: net - donne };
+  return { gaz, cred, rec, dep, f9, ven, ech, etrM, don, net, donne, reste: net - donne };
 }
 
 function Compte({ d, tarifs }) {
   const c = livCalc(d, tarifs);
   const L = [
     ['truck', 'بيع الغاز', c.gaz, '+'], ['credits', 'الكريدي', c.cred, '−'], ['encaissements', 'خلاص الكريدي', c.rec, '+'],
-    ['charges', 'المصاريف', c.dep, '−'], ['fer9', 'الفرق', c.f9, '+'], ['tag', 'بيع البوطات', c.ven, '+'], ['achats', 'زيادة التبدال', c.ech, '+'], ['etrangers', 'فرق الطرونجي', c.etrM, '+'],
+    ['charges', 'المصاريف', c.dep, '−'], ['tag', 'بوطات كاملة معطاة', c.don, '−'], ['fer9', 'الفرق', c.f9, '+'], ['tag', 'بيع البوطات', c.ven, '+'], ['achats', 'زيادة التبدال', c.ech, '+'], ['etrangers', 'فرق الطرونجي', c.etrM, '+'],
   ].filter((x) => x[2]);
   const ok = Math.abs(c.reste) < 0.01;
   return (
     <div className="compte">
-      <div className="cp-h"><Icon name="hand" size={26} /><div><small>خاصك تعطي للجيرون</small><b dir="ltr">{fm(c.net)} <span>درهم</span></b></div></div>
+      <div className="cp-h"><Icon name="hand" size={26} /><div><small>خاصك تعطي للجيرون</small><b><Amt v={c.net} big /></b></div><UnitToggle /></div>
       <div className="cp-l">
         {L.map(([ic, t, v, sg]) => (
-          <div key={t} className={sg === '−' ? 'neg' : 'pos'}><span className="ci"><Icon name={ic} size={18} /></span><span className="ct">{t}</span><b dir="ltr">{sg} {fm(v)}</b></div>
+          <div key={t} className={sg === '−' ? 'neg' : 'pos'}><span className="ci"><Icon name={ic} size={18} /></span><span className="ct">{t}</span><b><Amt v={v} sign={sg + ' '} /></b></div>
         ))}
         {!L.length && <div><span className="ct">عمر الورقة باش يبان الحساب</span></div>}
       </div>
       <div className="cp-f">
-        <div><span className="ci"><Icon name="coins" size={18} /></span><span className="ct">عطيتي{[d.pie, d.chq, ...(d.vir || []).map((v) => v.m)].some((v) => num(v)) ? <small className="cp-s"> ({[['كاش', d.esp], ['صرف', d.pie], ['شيك', d.chq], ['فيرمو', (d.vir || []).reduce((a, v) => a + num(v.m), 0)]].filter((p) => num(p[1])).map((p) => p[0] + ' ' + fm(p[1])).join(' · ')})</small> : ''}</span><b dir="ltr">{fm(c.donne)}</b></div>
+        <div><span className="ci"><Icon name="coins" size={18} /></span><span className="ct">عطيتي{[d.pie, d.chq, ...(d.vir || []).map((v) => v.m)].some((v) => num(v)) ? <small className="cp-s"> ({[['كاش', d.esp], ['صرف', d.pie], ['شيك', d.chq], ['فيرمو', (d.vir || []).reduce((a, v) => a + num(v.m), 0)]].filter((p) => num(p[1])).map((p) => p[0] + ' ' + fm(p[1])).join(' · ')})</small> : ''}</span><b><Amt v={c.donne} /></b></div>
         <div className={'cp-r ' + (ok ? 'ok' : c.reste > 0 ? 'ko' : 'plus')}>
           <span className="ci"><Icon name={ok ? 'check' : 'alert'} size={18} /></span>
           <span className="ct">{ok ? 'الحساب مقاد' : c.reste > 0 ? 'باقي عليك' : 'عطيتي زايد'}</span>
-          <b dir="ltr">{ok ? '0' : fm(Math.abs(c.reste))}</b>
+          <b>{ok ? '0' : <Amt v={Math.abs(c.reste)} />}</b>
         </div>
       </div>
       <small className="cp-n">هاد الحساب تقريبي، الجيرون هو لي كيأكد</small>
@@ -105,11 +113,21 @@ function Counter({ value, onChange, big }) {
   );
 }
 
-function Money({ value, onChange, ph = 'درهم' }) {
+/* champ d'argent : on tape en درهم ou en ريال (réglage du téléphone) ; la valeur gardée est toujours en dirhams */
+function Money({ value, onChange }) {
+  const u = useUnit();
+  const toTxt = (dh) => (dh === '' || dh == null ? '' : String(Math.round(num(dh) * (u === 'ry' ? RY : 1) * 1000) / 1000));
+  const [txt, setTxt] = useState(() => toTxt(value));
+  // valeur changée de l'extérieur (remise à zéro, brouillon, changement d'unité) → on réaffiche
+  useEffect(() => { if (Math.abs(num(txt) / (u === 'ry' ? RY : 1) - num(value)) > 0.0005 || (value === '' && txt !== '')) setTxt(toTxt(value)); }, [value, u]);
   return (
-    <div className="money">
-      <input inputMode="decimal" value={value} placeholder="0" onChange={(e) => onChange(e.target.value.replace(/[^0-9.,]/g, ''))} />
-      <span>{ph}</span>
+    <div className={'money' + (u === 'ry' ? ' ry' : '')}>
+      <input inputMode="decimal" value={txt} placeholder="0" onChange={(e) => {
+        const v = e.target.value.replace(/[^0-9.,]/g, ''); setTxt(v);
+        onChange(v === '' ? '' : u === 'ry' ? String(Math.round((num(v) / RY) * 1000) / 1000) : v);
+      }} />
+      <span>{UN[u]}</span>
+      {num(value) > 0 && <small className="money-o" dir="ltr">= {other(value, u)}</small>}
     </div>
   );
 }
@@ -127,14 +145,32 @@ function SizeRow({ arr, onSet, sizes = SIZES, idx = (s) => s.i }) {
   );
 }
 
+/* choix du client : les plus fréquents de ce livreur et ceux de sa zone d'abord ; suggestions en boutons (gros, faciles au doigt) */
+const nk = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 function ClientInput({ row, clients, onPick }) {
+  const [focus, setFocus] = useState(false);
   const val = row.cl || '';
   const known = clients.find((c) => c.nom === val || c.code.toUpperCase() === val.trim().toUpperCase());
+  const q = nk(val), qc = val.trim().toUpperCase().replace(/[\s-]/g, '');
+  const sug = known ? [] : (q
+    ? clients.map((c) => { const n = nk(c.nom), code = c.code.toUpperCase().replace(/-/g, ''); const s = n.startsWith(q) ? 3 : n.split(' ').some((w) => w.startsWith(q)) ? 2 : n.includes(q) ? 1 : code.includes(qc) && qc ? 1 : 0; return { c, s }; })
+      .filter((x) => x.s).sort((a, b) => (b.s - a.s) || (b.c.n - a.c.n) || (b.c.mine - a.c.mine)).slice(0, 6).map((x) => x.c)
+    : clients.filter((c) => c.n || c.mine).slice(0, 6));
   return (
     <div className="cli">
-      <input list="livClients" placeholder="سمية الكليان ولا الرقم ديالو" value={val}
+      <input placeholder="سمية الكليان ولا الرقم ديالو" value={val} onFocus={() => setFocus(true)} onBlur={() => setTimeout(() => setFocus(false), 150)}
         onChange={(e) => { const v = e.target.value; const c = clients.find((x) => x.nom === v || x.code.toUpperCase() === v.trim().toUpperCase()); onPick(c ? c.nom : v, c ? c.id : ''); }} />
-      {known ? <small className="ok">✓ {known.code}</small> : val ? <small className="ko">ماشي مسجل — غادي يشوفو الجيرون</small> : null}
+      {known ? <small className="ok">✓ {known.code}</small> : val && !(focus && sug.length) ? <small className="ko">ماشي مسجل — غادي يشوفو الجيرون</small> : null}
+      {focus && sug.length > 0 && (
+        <div className="sugs">
+          {!q && <small className="sugs-h">الكليان ديالك اللي كتخدم معاهم بزاف</small>}
+          {sug.map((c) => (
+            <button type="button" key={c.id} className="sug" onMouseDown={(e) => e.preventDefault()} onClick={() => { onPick(c.nom, c.id); setFocus(false); }}>
+              <b>{c.nom}</b><small dir="ltr">{c.mine ? '★ ' : ''}{c.code}{c.n ? ' · ' + c.n + '×' : ''}</small>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -143,7 +179,7 @@ function Section({ n, icon, title, sub, color, open, onToggle, count, children }
   return (
     <section className={'sec' + (open ? ' open' : '')} style={{ '--c': color }}>
       <button type="button" className="sec-h" onClick={onToggle} aria-expanded={open}>
-        <span className="sec-n"><Icon name={icon} size={20} stroke={2} /><i>{n}</i></span>
+        <span className="sec-n"><Icon name={icon} size={20} stroke={2} duo /><i>{n}</i></span>
         <span className="sec-t"><b>{title}</b>{sub && <small>{sub}</small>}</span>
         {count ? <span className="sec-c">{count}</span> : null}
         <span className="sec-a">{open ? '▲' : '▼'}</span>
@@ -189,7 +225,7 @@ function Credits() {
     <div className="cred">
       <div className="cr-tot">
         <span className="ci"><Icon name="credits" size={24} /></span>
-        <div><small>الكريدي لي باقي عند الكليان ديالك</small><b dir="ltr">{fm(L.total)} <span>درهم</span></b><em>{L.clients.length} كليان · خاصهم يخلصو</em></div>
+        <div><small>الكريدي لي باقي عند الكليان ديالك</small><b><Amt v={L.total} big /></b><em>{L.clients.length} كليان · خاصهم يخلصو</em></div>
         <button type="button" className="cr-re" onClick={load} aria-label="تحديث"><Icon name="undo" size={20} /></button>
       </div>
       <div className="cr-lock"><Icon name="alert" size={16} /> هادي غير للقراية — الكريدي كيتبدل غير فورقة النهار، والجيرون هو لي كيأكدو</div>
@@ -203,14 +239,14 @@ function Credits() {
             <button type="button" className="cr-h" onClick={() => setOp(o ? '' : key)}>
               <span className="cr-av">{c.nom.trim().charAt(0).toUpperCase()}</span>
               <span className="cr-n"><b>{c.nom}</b><small><bdi dir="ltr">{c.code}</bdi>{c.lastPay ? <> · آخر خلاص {dmy(c.lastPay)}</> : <> · ما خلص والو</>}</small></span>
-              <b className="cr-s" dir="ltr">{fm(c.solde)}</b>
+              <b className="cr-s"><Amt v={c.solde} /></b>
             </button>
             {o && (
               <div className="cr-d">
                 <div className="cr-sum">
-                  <div><small>تعطى كريدي</small><b dir="ltr">{fm(c.accorde)}</b></div>
-                  <div><small>خلص</small><b dir="ltr">{fm(c.recouvre)}</b></div>
-                  <div className="r"><small>باقي</small><b dir="ltr">{fm(c.solde)}</b></div>
+                  <div><small>تعطى كريدي</small><b><Amt v={c.accorde} /></b></div>
+                  <div><small>خلص</small><b><Amt v={c.recouvre} /></b></div>
+                  <div className="r"><small>باقي</small><b><Amt v={c.solde} /></b></div>
                 </div>
                 {c.tel && <a className="cr-tel" href={'tel:' + c.tel}><Icon name="phone" size={18} /> عيط <bdi dir="ltr">{c.tel}</bdi></a>}
                 <div className="cr-mv">
@@ -239,6 +275,8 @@ export default function LivreurApp({ user }) {
   const [editId, setEditId] = useState(() => { try { return localStorage.getItem(DRAFT + '_id') || ''; } catch (e) { return ''; } });
   const [open, setOpen] = useState('s');
   const [msg, setMsg] = useState(null);
+  const [rc, setRc] = useState(null);
+  useEffect(() => { if (!msg) return; if (msg.ko) play('err'); else if (msg.t.includes('✓')) { play('ok'); celebrate('✓ ' + (msg.t.includes('الجيرون') ? 'وصلات للجيرون' : '')); } }, [msg]);
   const [busy, setBusy] = useState(false);
   const [hist, setHist] = useState([]);
   const [view, setView] = useState('form');
@@ -251,6 +289,7 @@ export default function LivreurApp({ user }) {
   useEffect(() => { try { localStorage.setItem(DRAFT, JSON.stringify(d)); localStorage.setItem(DRAFT + '_id', editId); } catch (e) { /* */ } }, [d, editId]);
 
   const clients = (ctx && ctx.clients) || [];
+  const livreurs = (ctx && ctx.livreurs) || [];
   const up = (fn) => setD((x) => { const n = JSON.parse(JSON.stringify(x)); fn(n); return n; });
   const setArr = (k) => (i, v) => up((n) => { n[k][i] = v; });
   const tog = (k) => setOpen(open === k ? '' : k);
@@ -259,12 +298,21 @@ export default function LivreurApp({ user }) {
 
   const vendu = SIZES.map((s) => num(d.s[s.i]) - num(d.r[s.i]));
   const send = async () => {
+    if (d.rec.some((x) => x.other && !x.pour)) { setOpen('cr'); setMsg({ ko: true, t: 'خلاص الكريدي: ختار الموزع لي كان عندو الكريدي' }); return; }
+    if ([...(d.vl || []), ...(d.vr || [])].some((x) => num(x.q) && !String(x.cl || '').trim())) { setOpen('vl'); setMsg({ ko: true, t: 'الخاوي: كتب سمية الكليان' }); return; }
+    if ((d.dc || []).some((x) => num(x.q) && !String(x.cl || '').trim())) { setOpen('dc'); setMsg({ ko: true, t: 'البوطة الكاملة: كتب لمن عطيتيها' }); return; }
     if (d.am.some((x) => x.cr && !String(x.cl || '').trim())) { setOpen('am'); setMsg({ ko: true, t: 'بيع بالكريدي: كتب سمية الكليان' }); return; }
     if ((d.el || []).some((x) => num(x.q) && !x.br)) { setOpen('etr'); setMsg({ ko: true, t: 'طرونجي: ختار النوع ديال كل بوطة (زيز، بوتاغاز…)' }); return; }
     setBusy(true); setMsg(null);
     try {
       const r = await api('/api/liv/decl', { method: 'POST', body: { id: editId || undefined, date, camion, data: d } });
       setMsg({ t: 'تصيفطات الورقة للجيرون ✓ (' + r.id + ')' });
+      // le وصل de la journée (ticket) — affiché après l'animation de réussite
+      const c = livCalc(d, (ctx && ctx.tarifs) || DEF_T);
+      const rc = { id: r.id, date, camion, nom, color: colorOf(nom), net: c.net, donne: c.donne, reste: c.reste,
+        lines: [['بيع الغاز', c.gaz], ['الكريدي', -c.cred], ['خلاص الكريدي', c.rec], ['المصاريف', -c.dep], ['الفرق', c.f9], ['بيع البوطات', c.ven], ['زيادة التبدال', c.ech], ['طرونجي', c.etrM], ['بوطات كاملة معطاة', -(c.don || 0)]],
+        sizes: SIZES.map((s) => ({ i: s.i, s: num(d.s[s.i]), r: num(d.r[s.i]), v: num(d.s[s.i]) - num(d.r[s.i]) })) };
+      setTimeout(() => setRc(rc), 1500);
       setD(blank()); setEditId(''); setOpen('s'); loadHist(); window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) { setMsg({ ko: true, t: 'ما تصيفطاتش: ' + e.message + ' — الورقة باقة محفوظة فالتيليفون، عاود جرب' }); }
     setBusy(false);
@@ -275,12 +323,15 @@ export default function LivreurApp({ user }) {
   const ST = { envoyee: ['تصيفطات', 'st-w'], traitee: ['تحسبات ✓', 'st-ok'], rejetee: ['ترفضات', 'st-ko'] };
 
   return (
-    <div className="liv">
+    <div className="liv" style={{ '--me': colorOf(nom) }}>
+      {rc && <Receipt R={rc} onClose={() => setRc(null)} />}
       <header className="liv-top">
         <img src="/logo.webp" alt="GazToday" />
         <div className="who"><b>{nom}</b><small>{camion ? <>الكاميو <bdi dir="ltr">{camion}</bdi></> : ''}</small></div>
         <button type="button" className="out" onClick={logout}>خروج</button>
       </header>
+      <MsgBanner />
+      <Rappel hist={hist} today={today()} onOpen={() => { setView('form'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
 
       <nav className="liv-tabs">
         <button type="button" aria-pressed={view === 'form'} onClick={() => setView('form')}>ورقة النهار</button>
@@ -307,6 +358,18 @@ export default function LivreurApp({ user }) {
             <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
             {editId && <small>كتبدل الورقة {editId}</small>}
           </div>
+
+          {(() => {
+            const has = (a) => (a || []).some((v) => (typeof v === 'object' && v ? Object.values(v).some((w) => num(w)) : num(v)));
+            const F = [has(d.s), has(d.r), has(d.d), has(d.el) || has(d.etr), has(d.cr) || has(d.rec), has(d.vl) || has(d.vr), has(d.dep), has(d.f9), has(d.am), has(d.dc), has(d.ech), num(d.esp) + num(d.pie) + num(d.chq) > 0 || has(d.vir)];
+            const n = F.filter(Boolean).length;
+            return (
+              <div className="prog" role="progressbar" aria-valuemin={0} aria-valuemax={12} aria-valuenow={n} aria-label="التقدم">
+                <div className="prog-t"><b>عمرتي {n} من 12</b><span>{F.map((f, i) => <i key={i} className={f ? 'on' : ''} />)}</span></div>
+                <div className="prog-b"><i style={{ width: (n / 12) * 100 + '%' }} /></div>
+              </div>
+            );
+          })()}
 
           <Section n="1" icon="truck" title="الخروج" sub="شحال خرجتي فالكاميو" color="#2BA8E0" open={open === 's'} onToggle={() => tog('s')} count={cnt(d.s)}>
             <SizeRow arr={d.s} onSet={setArr('s')} />
@@ -351,15 +414,43 @@ export default function LivreurApp({ user }) {
             <div className="lbl" style={{ marginTop: 16 }}>خلص الكريدي</div>
             {d.rec.map((x, i) => (
               <div className="card2" key={'r' + i}>
+                {x.other ? <><div className="lbl" style={{ margin: '0 0 6px' }}>كريدي ديال موزع آخر</div><small>الكريدي ديال شكون؟</small><div className="pick">{livreurs.map((l) => <button type="button" key={l.id} aria-pressed={x.pour === l.nom} onClick={() => up((n) => { n.rec[i].pour = l.nom; })}>{l.nom}</button>)}</div></> : null}
                 <ClientInput row={x} clients={clients} onPick={(cl, cid) => up((n) => { n.rec[i].cl = cl; n.rec[i].cid = cid; })} />
                 <CrAmount x={x} set={(fn) => up((n) => { fn(n.rec[i]); })} />
                 <Del onClick={() => up((n) => { n.rec.splice(i, 1); })} />
               </div>
             ))}
             <AddBtn onClick={() => up((n) => { n.rec.push({ cl: '', cid: '', mode: 'dh', ty: 2, q: '', dh: '' }); })}>خلاص كريدي</AddBtn>
+            {livreurs.length > 0 && <AddBtn onClick={() => up((n) => { n.rec.push({ cl: '', cid: '', mode: 'dh', ty: 2, q: '', dh: '', other: 1, pour: '' }); })}>خلاص كريدي ديال موزع آخر</AddBtn>}
           </Section>
 
-          <Section n="6" icon="charges" title="المصاريف" sub="طيوح · جوندارم · خدامة · كروصة · اصلاح · جامع" color="#1B1D22" open={open === 'dep'} onToggle={() => tog('dep')} count={d.dep.length}>
+          <Section n="6" icon="vides" title="الخاوي عند الكليان" sub="خليتي الخاوي عند كليان · ولا رجعو ليك" color="#5B6B7F" open={open === 'vl'} onToggle={() => tog('vl')} count={(d.vl || []).reduce((a, x) => a + num(x.q), 0) + (d.vr || []).reduce((a, x) => a + num(x.q), 0)}>
+            <div className="lbl">خليت الخاوي عندو</div>
+            {(d.vl || []).map((x, i) => (
+              <div className="card2" key={'vl' + i}>
+                <ClientInput row={x} clients={clients} onPick={(cl, cid) => up((n) => { n.vl[i].cl = cl; n.vl[i].cid = cid; })} />
+                <small>الحجم</small>
+                <div className="pick">{SIZES.map((sz) => <button type="button" key={sz.i} aria-pressed={+x.ty === sz.i} onClick={() => up((n) => { n.vl[i].ty = sz.i; })}>{sz.ar}</button>)}</div>
+                <small>شحال من بوطة خاوية</small>
+                <Counter value={x.q} onChange={(v) => up((n) => { n.vl[i].q = v; })} />
+                <Del onClick={() => up((n) => { n.vl.splice(i, 1); })} />
+              </div>
+            ))}
+            <AddBtn onClick={() => up((n) => { n.vl = n.vl || []; n.vl.push({ cl: '', cid: '', ty: 2, q: '1' }); })}>خاوي جديد عند كليان</AddBtn>
+            <div className="lbl" style={{ marginTop: 16 }}>رجع ليا الخاوي</div>
+            {(d.vr || []).map((x, i) => (
+              <div className="card2" key={'vr' + i}>
+                <ClientInput row={x} clients={clients} onPick={(cl, cid) => up((n) => { n.vr[i].cl = cl; n.vr[i].cid = cid; })} />
+                <small>الحجم</small>
+                <div className="pick">{SIZES.map((sz) => <button type="button" key={sz.i} aria-pressed={+x.ty === sz.i} onClick={() => up((n) => { n.vr[i].ty = sz.i; })}>{sz.ar}</button>)}</div>
+                <small>شحال من بوطة خاوية</small>
+                <Counter value={x.q} onChange={(v) => up((n) => { n.vr[i].q = v; })} />
+                <Del onClick={() => up((n) => { n.vr.splice(i, 1); })} />
+              </div>
+            ))}
+            <AddBtn onClick={() => up((n) => { n.vr = n.vr || []; n.vr.push({ cl: '', cid: '', ty: 2, q: '1' }); })}>رجع الخاوي</AddBtn>
+          </Section>
+          <Section n="7" icon="charges" title="المصاريف" sub="طيوح · جوندارم · خدامة · كروصة · اصلاح · جامع" color="#1B1D22" open={open === 'dep'} onToggle={() => tog('dep')} count={d.dep.length}>
             <div className="tiles">
               {DEP.map((x) => <button type="button" key={x.cat} onClick={() => up((n) => { n.dep.push({ cat: x.cat, ar: x.ar, m: '', q: '' }); })}>+ {x.ar}</button>)}
             </div>
@@ -373,7 +464,7 @@ export default function LivreurApp({ user }) {
             ))}
           </Section>
 
-          <Section n="7" icon="fer9" title="الفرق" sub="الزيادة لي خديتي على الثمن" color="#F7931E" open={open === 'f9'} onToggle={() => tog('f9')} count={d.f9.length}>
+          <Section n="8" icon="fer9" title="الفرق" sub="الزيادة لي خديتي على الثمن" color="#F7931E" open={open === 'f9'} onToggle={() => tog('f9')} count={d.f9.length}>
             {d.f9.map((x, i) => (
               <div className="card2" key={i}>
                 <ClientInput row={x} clients={clients} onPick={(cl, cid) => up((n) => { n.f9[i].cl = cl; n.f9[i].cid = cid; })} />
@@ -384,7 +475,7 @@ export default function LivreurApp({ user }) {
             <AddBtn onClick={() => up((n) => { n.f9.push({ cl: '', cid: '', m: '' }); })}>فرق جديد</AddBtn>
           </Section>
 
-          <Section n="8" icon="tag" title="بيع ب تمن مختلف" sub="بعتي بوطة (الحديد) بثمن آخر" color="#8A4B00" open={open === 'am'} onToggle={() => tog('am')} count={d.am.length}>
+          <Section n="9" icon="tag" title="بيع ب تمن مختلف" sub="بعتي بوطة (الحديد) بثمن آخر" color="#8A4B00" open={open === 'am'} onToggle={() => tog('am')} count={d.am.length}>
             {d.am.map((x, i) => (
               <div className="card2" key={i}>
                 <ClientInput row={x} clients={clients} onPick={(cl, cid) => up((n) => { n.am[i].cl = cl; n.am[i].cid = cid; })} />
@@ -398,7 +489,23 @@ export default function LivreurApp({ user }) {
             <AddBtn onClick={() => up((n) => { n.am.push({ cl: '', cid: '', ty: 2, q: '1', pu: '' }); })}>بيع جديد</AddBtn>
           </Section>
 
-          <Section n="9" icon="achats" title="التبدال" sub="عطيتي بوطات وخديتي بوطات" color="#2BA8E0" open={open === 'ech'} onToggle={() => tog('ech')} count={d.ech.length}>
+          <Section n="10" icon="gift" title="عطيت بوطة كاملة بلا فلوس" sub="بالحديد، ما خلصش وما غاديش يرجعها" color="#B3261E" open={open === 'dc'} onToggle={() => tog('dc')} count={(d.dc || []).length}>
+            {(d.dc || []).map((x, i) => (
+              <div className="card2" key={i}>
+                <small>لمن عطيتيها؟</small>
+                <ClientInput row={x} clients={clients} onPick={(cl, cid) => up((n) => { n.dc[i].cl = cl; n.dc[i].cid = cid; })} />
+                <div className="pick">{SMALL3.map((s) => <button type="button" key={s.i} aria-pressed={+x.ty === s.i} onClick={() => up((n) => { n.dc[i].ty = s.i; })}>{s.ar}</button>)}</div>
+                <small>شحال من وحدة</small>
+                <Counter value={x.q} onChange={(v) => up((n) => { n.dc[i].q = v; })} />
+                <input className="txt" placeholder="علاش؟ (ماشي ضروري)" value={x.note || ''} onChange={(e) => { const v = e.target.value; up((n) => { n.dc[i].note = v; }); }} />
+                <div className="hint">ما غاديش تخلص الغاز ديالها، والخاوي ما غاديش يرجع. الجيرون غادي يشوفها.</div>
+                <Del onClick={() => up((n) => { n.dc.splice(i, 1); })} />
+              </div>
+            ))}
+            <AddBtn onClick={() => up((n) => { n.dc = [...(n.dc || []), { cl: '', cid: '', ty: 2, q: '1', note: '' }]; })}>بوطة كاملة معطاة</AddBtn>
+          </Section>
+
+          <Section n="11" icon="achats" title="التبدال" sub="عطيتي بوطات وخديتي بوطات" color="#2BA8E0" open={open === 'ech'} onToggle={() => tog('ech')} count={d.ech.length}>
             {d.ech.map((x, i) => (
               <div className="card2" key={i}>
                 <div className="lbl">عطيت للكليان</div>
@@ -413,7 +520,7 @@ export default function LivreurApp({ user }) {
             <AddBtn onClick={() => up((n) => { n.ech.push({ o: z(3), n: z(3), p: '' }); })}>تبدال جديد</AddBtn>
           </Section>
 
-          <Section n="10" icon="coins" title="الفلوس" sub="شحال غادي تعطي" color="#17663A" open={open === 'cash'} onToggle={() => tog('cash')} count={(num(d.esp) + num(d.pie) + num(d.chq) ? 1 : 0) + (d.vir || []).length}>
+          <Section n="12" icon="coins" title="الفلوس" sub="شحال غادي تعطي" color="#17663A" open={open === 'cash'} onToggle={() => tog('cash')} count={(num(d.esp) + num(d.pie) + num(d.chq) ? 1 : 0) + (d.vir || []).length}>
             <small>الفلوس (كاش) — الورق</small>
             <Money value={d.esp} onChange={(v) => up((n) => { n.esp = v; })} />
             <small style={{ marginTop: 10, display: 'block' }}>الصرف (البياسات)</small>
@@ -450,9 +557,8 @@ export default function LivreurApp({ user }) {
           <button type="button" className="clear" onClick={() => { if (window.confirm('تمسح كلشي؟')) { setD(blank()); setEditId(''); } }}>مسح الورقة</button>
         </>
       )}
-      <datalist id="livClients">{clients.map((c) => <option key={c.id} value={c.nom}>{c.code}</option>)}</datalist>
     </div>
   );
 }
 
-export { SIZES, Bottle, Counter, Money, SizeRow, Section, Del, num, fm, today };
+export { SIZES, Bottle, Counter, Money, SizeRow, Section, Del, AddBtn, ClientInput, num, fm, today };

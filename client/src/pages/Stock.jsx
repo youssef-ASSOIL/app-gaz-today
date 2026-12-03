@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import * as E from '../engine/engine.js';
+import StockBottles from '../components/StockBottles.jsx';
+import GardPanel from '../components/GardPanel.jsx';
 import { t, fm, Num, Kpi, Btn, Pill, EmptyRow, negStyle } from '../components/ui.jsx';
 import RemDeclPanel from '../components/RemDeclPanel.jsx';
 
@@ -34,7 +36,7 @@ function EtrInv({ onClose }) {
         <div className="scroll"><table>
           <thead><tr><th className="l">{t('marque')}</th>{E.ESZ.map((z, sz) => <th key={sz}>{E.szL(sz)}</th>)}</tr></thead>
           <tbody>
-            {E.BRANDS.map((_, br) => (
+            {E.BRANDS.map((_, br) => br === 0 ? null : (
               <tr key={br}>
                 <td className="l"><b>{E.brL(br)}</b></td>
                 {E.ESZ.map((z, sz) => (
@@ -75,6 +77,8 @@ export default function Stock() {
   return (
     <div className="wrap2">
       {etrInv && <EtrInv onClose={() => setEtrInv(false)} />}
+      <StockBottles R={R} />
+      <GardPanel only={['inv']} />
       <RemDeclPanel />
       <section className="card">
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

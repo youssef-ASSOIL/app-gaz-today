@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { login } from '../api.js';
+import { InstallBtn } from './Install.jsx';
 import '../livreur/livreur.css';
 
 const TXT = {
@@ -41,6 +42,8 @@ export default function Login({ onLogged }) {
           <button type="button" aria-pressed={lang === 'fr'} onClick={() => sw('fr')} style={{ flex: 1 }}>Français</button>
           <button type="button" aria-pressed={lang === 'ar'} onClick={() => sw('ar')} style={{ flex: 1 }}>العربية</button>
         </div>
+        <InstallBtn lang={lang} style={{ width: '100%', marginTop: 12 }} />
+        <div className="credit">Conçu &amp; développé par <a href="https://youssef-assoil.github.io/portfolio-youssef/" target="_blank" rel="noopener noreferrer">Youssef Assoil</a></div>
       </form>
     </div>
   );

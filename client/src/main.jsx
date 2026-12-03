@@ -32,7 +32,21 @@ class Guard extends Component {
   static getDerivedStateFromError(err) { return { err }; }
   render() { return this.state.err ? <Oops err={this.state.err} /> : this.props.children; }
 }
-const render = (el) => root.render(<StrictMode><Guard>{el}</Guard></StrictMode>);
+// écran d'accueil (logo) : affiché au premier chargement de la session, retiré dès que l'application est prête (au moins 0,9 s)
+const T0 = performance.now();
+let splashDone = false;
+const hideSplash = () => {
+  if (splashDone) return; splashDone = true;
+  const el = document.getElementById('splash'); if (!el) return;
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 500); }, Math.max(0, 900 - (performance.now() - T0)));
+};
+const render = (el) => { root.render(<StrictMode><Guard>{el}</Guard></StrictMode>); hideSplash(); };
+
+// application installable (téléphone / ordinateur) + ouverture sans réseau
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__gtInstall = e; window.dispatchEvent(new Event('gt:installable')); });
 
 window.addEventListener('gt:logout', () => window.location.reload());
 
@@ -61,6 +75,11 @@ async function start(user) {
     const { default: RemorqueApp } = await load(() => import('./livreur/RemorqueApp.jsx'));
     sessionStorage.removeItem('gt_reload_once');
     return render(<RemorqueApp user={user} />);
+  }
+  if (user.role === 'gardien') {
+    const { default: GardienApp } = await load(() => import('./livreur/GardienApp.jsx'));
+    sessionStorage.removeItem('gt_reload_once');
+    return render(<GardienApp user={user} />);
   }
   if (user.role === 'livreur') {
     // espace livreur : simple, en darija, sans les finances de la société

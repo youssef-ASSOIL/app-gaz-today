@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import * as E from '../engine/engine.js';
 import { api } from '../api.js';
+import { play } from './sound.js';
 import { t, fm, Btn, Pill, Num } from './ui.jsx';
 import { Photo } from './PayForm.jsx';
 
@@ -30,6 +31,7 @@ export default function RemDeclPanel() {
     const e = E.remDeclApply(dd, withRet);
     const fini = e.status === 'recu';
     await api('/api/decl/' + d.id, { method: 'PUT', body: { status: fini ? 'traitee' : 'depart', rid: e.id } });
+    play('done');
     E.toast(t(fini ? 'rdOkRet' : 'rdOkDep')); load();
   };
   const rej = async (d) => { if (window.confirm(t('declRej') + ' ?')) { await api('/api/decl/' + d.id, { method: 'PUT', body: { status: 'rejetee' } }); load(); } };

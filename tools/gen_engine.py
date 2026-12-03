@@ -4,7 +4,7 @@ Usage : python3 tools/gen_engine.py <dossier_src_html>
 import re, sys, os
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), 'html-src')
 FILES = ['i18n.js', 'i18n_extra.js', 'core.js', 'credits.js', 'vides.js', 'etr.js', 'fer9.js',
-         'amer.js', 'bt.js', 'registry.js', 'depot.js', 'stock.js', 'charges.js', 'fournisseurs.js', 'print.js', 'print2.js']
+         'amer.js', 'bt.js', 'registry.js', 'depot.js', 'stock.js', 'charges.js', 'fournisseurs.js', 'qr.js', 'print.js', 'print2.js']
 code = '\n'.join(open(os.path.join(SRC, f), encoding='utf-8').read() for f in FILES)
 
 def rep(a, b):

@@ -51,7 +51,7 @@ function cliHistory(c){const H=[];
  return H.sort((x,y)=>(y.date||'').localeCompare(x.date||''))}
 
 /* ---------- personnel ---------- */
-const ROLES=['livreur','remorque','aide','chauffeur','gerant','autre'];
+const ROLES=['livreur','remorque','gardien','aide','chauffeur','gerant','autre'];
 const stById=id=>id?staff.find(s=>s.id===id):null;
 function stResolve(txt){const s=String(txt||'').trim();if(!s||s==='—')return null;const u=s.toUpperCase(),k=ck(s);return staff.find(x=>x.id===u)||staff.find(x=>ck(x.nom)===k)||staff.find(x=>(x.alias||[]).some(a=>ck(a)===k))||null}
 const stByCamion=cam=>cam?staff.find(s=>s.actif!==false&&s.camion===cam):null;

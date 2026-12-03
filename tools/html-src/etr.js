@@ -55,8 +55,11 @@ function addEtrOp(o){const op='op'+Date.now(),d=o.date||todayISO(),base={part:o.
 const eOpsVi=()=>{const v=[0,0,0,0,0];etr.forEach(e=>{if(e.k==='entree'&&e.src!=='excel')v[ETY[e.sz]]+=e.q});return v};
 function eStock(P){
  const S=new Map(),g=(br,sz)=>{const k=br+'|'+sz;let o=S.get(k);if(!o){o={br,sz,rec:0,don:0,inv:0,stock:0,recP:0,donP:0};S.set(k,o)}return o};
- etr.forEach(e=>{if(!['collecte','sortie','inventaire'].includes(e.k))return;const o=g(e.br,e.sz),inp=!P||inP(e.date,P);
-  if(e.k==='collecte'){o.rec+=e.q;if(inp)o.recP+=e.q}else if(e.k==='sortie'){o.don+=e.q;if(inp)o.donP+=e.q}else o.inv+=e.q});
+ /* même règle que le stock : on part du dernier inventaire compté (marque + taille), puis mouvements datés à partir de ce jour */
+ const AN=new Map();etr.filter(e=>e.k==='inventaire'&&e.br>0).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.id).localeCompare(String(b.id))).forEach(e=>AN.set(e.br+'|'+e.sz,{d:e.date,c:num(e.compte!=null?e.compte:e.q)}));
+ etr.forEach(e=>{if(!['collecte','sortie','inventaire'].includes(e.k)||!(e.br>0))return;const o=g(e.br,e.sz),inp=!P||inP(e.date,P),a=AN.get(e.br+'|'+e.sz),ok=!a||String(e.date)>=a.d;
+  if(e.k==='collecte'){if(ok)o.rec+=e.q;if(inp)o.recP+=e.q}else if(e.k==='sortie'){if(ok)o.don+=e.q;if(inp)o.donP+=e.q}});
+ AN.forEach((a,k)=>{const[br,sz]=k.split('|').map(Number);g(br,sz).inv=a.c});
  S.forEach(o=>o.stock=o.rec+o.inv-o.don);
  return [...S.values()].sort((a,b)=>a.br-b.br||a.sz-b.sz)}
 const stockOf=(br,sz)=>{const o=eStock().find(x=>x.br===br&&x.sz===sz);return o?o.stock:0};

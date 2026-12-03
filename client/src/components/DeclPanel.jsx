@@ -17,12 +17,16 @@ export function declToTour(d) {
   ];
   T.credits = [
     ...(x.cr || []).filter((c) => c.cl || num(c.q) || num(c.dh)).map((c) => ({ k: 'accordé', cl: c.cl, cid: c.cid || '', ty: c.ty === undefined ? 2 : +c.ty, q: num(c.q), dh: num(c.dh) })),
-    ...(x.rec || []).filter((c) => c.cl || num(c.q) || num(c.dh)).map((c) => ({ k: 'recouvré', cl: c.cl, cid: c.cid || '', ty: c.ty === undefined ? 2 : +c.ty, q: num(c.q), dh: num(c.dh) })),
+    ...(x.rec || []).filter((c) => c.cl || num(c.q) || num(c.dh)).map((c) => ({ k: 'recouvré', cl: c.cl, cid: c.cid || '', ty: c.ty === undefined ? 2 : +c.ty, q: num(c.q), dh: num(c.dh), ...(c.other ? { other: 1, pour: c.pour || '' } : {}) })),
+  ];
+  T.vides = [
+    ...(x.vl || []).filter((v) => num(v.q)).map((v) => ({ k: 'laisse', cl: v.cl || '', cid: v.cid || '', ty: v.ty === undefined ? 2 : +v.ty, q: num(v.q) })),
+    ...(x.vr || []).filter((v) => num(v.q)).map((v) => ({ k: 'recup', cl: v.cl || '', cid: v.cid || '', ty: v.ty === undefined ? 2 : +v.ty, q: num(v.q) })),
   ];
   T.depenses = (x.dep || []).filter((e) => num(e.m) || num(e.q)).map((e) => ({ cat: e.cat, lib: e.lib || '', m: num(e.m), q: num(e.q) || '', ty: 2 }));
   T.fer9 = (x.f9 || []).filter((f) => num(f.m)).map((f) => ({ cl: f.cl, cid: f.cid || '', mo: '', m: num(f.m) }));
   // « بيع ب تمن مختلف » = vente de bouteilles (section Achats / ventes / échanges), pas l3amer
-  T.bt2 = [...(x.am || []).filter((a) => num(a.q)).map((a) => ({ k: 'vente', ty: a.ty === undefined ? 2 : +a.ty, q: num(a.q), m: Math.round(num(a.q) * num(a.pu) * 100) / 100, ...(a.cr ? { cr: 1, av: num(a.av), cl: a.cl || '', cid: a.cid || '' } : {}) })), ...(x.ech || []).filter((e) => [...(e.o || []), ...(e.n || [])].some((v) => num(v))).map((e) => ({ k: 'echange', o: [...(e.o || []).map(num), 0], n: [...(e.n || []).map(num), 0], p: num(e.p) || '' }))];
+  T.bt2 = [...(x.dc || []).filter((a) => num(a.q)).map((a) => ({ k: 'vente', don: 1, ty: +a.ty || 0, q: num(a.q), m: 0, cl: a.cl || '', cid: a.cid || '', note: a.note || '' })), ...(x.am || []).filter((a) => num(a.q)).map((a) => ({ k: 'vente', ty: a.ty === undefined ? 2 : +a.ty, q: num(a.q), m: Math.round(num(a.q) * num(a.pu) * 100) / 100, ...(a.cr ? { cr: 1, av: num(a.av), cl: a.cl || '', cid: a.cid || '' } : {}) })), ...(x.ech || []).filter((e) => [...(e.o || []), ...(e.n || [])].some((v) => num(v))).map((e) => ({ k: 'echange', o: [...(e.o || []).map(num), 0], n: [...(e.n || []).map(num), 0], p: num(e.p) || '' }))];
   T.virs = (x.vir || []).filter((v) => num(v.m) > 0).map((v) => (v.vt === 'gz'
     ? { vt: 'gz', sid: d.sid || '', de: d.livreur || '', cid: '', mode: v.mode || '', banque: '', num: '', compte: '', ech: '', dv: d.date || '', ref: v.ref || '', m: num(v.m), photo: v.photo || '' }
     : { vt: 'cli', sid: '', de: v.cl || '', cid: v.cid || '', mode: '', banque: v.banque || '', num: '', compte: '', ech: '', dv: d.date || '', ref: v.ref || '', m: num(v.m), photo: v.photo || '' }));
@@ -36,7 +40,7 @@ export const markDecl = (id, status, tid) => api('/api/decl/' + id, { method: 'P
 export default function DeclPanel({ setCur }) {
   const [list, setList] = useState([]);
   const [all, setAll] = useState(false);
-  const load = () => api('/api/decl').then((L) => setList(L.filter((d) => d.kind !== 'rem'))).catch(() => {});
+  const load = () => api('/api/decl').then((L) => setList(L.filter((d) => d.kind !== 'rem' && d.kind !== 'gard'))).catch(() => {});
   useEffect(() => { load(); const h = setInterval(load, 60000); window.addEventListener('gt:decl', load); return () => { clearInterval(h); window.removeEventListener('gt:decl', load); }; }, []);
   const rows = list.filter((d) => all || d.status === 'envoyee');
   if (!list.length) return null;

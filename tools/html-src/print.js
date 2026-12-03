@@ -3,6 +3,24 @@ const COMPANY='GazToday · 23 Bloc 3 Biranzarane, Sefrou · IF 15235040 · TP 15
 const dlP=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null);
 let bonT=null;const jsL={};
 const bonNo=t=>'BT-'+t.date.replace(/-/g,'')+'-'+String(t.camion).split('-')[0];
+/* QR code imprimé : on le scanne avec le téléphone pour ouvrir le même document dans GazToday */
+const qrBase=()=>{try{return location.origin&&/^https?:/.test(location.origin)?location.origin:'https://gaztoday.com'}catch(e){return 'https://gaztoday.com'}};
+function qrBox(path,l){try{return `<div class="pqr">${qrSvg(qrBase()+'/#v='+path,58)}<span>${tr('qrScan',l)}</span></div>`}catch(e){return ''}}
+/* courbe du solde d'un client (crédits accordés − recouvrés, jour après jour) */
+function soldeChart(evs,l){
+ if(evs.length<2)return '';
+ const pts=[];let s=0;evs.forEach(e=>{s+=e.k==='accordé'?e.m:-e.m;pts.push([e.date,Math.round(s*100)/100])});
+ const W=700,H=130,P=34,mx=Math.max(1,...pts.map(p=>p[1])),mn=Math.min(0,...pts.map(p=>p[1]));
+ const t0=new Date(pts[0][0]).getTime(),t1=Math.max(t0+864e5,new Date(pts[pts.length-1][0]).getTime());
+ const X=d=>P+(new Date(d).getTime()-t0)/(t1-t0)*(W-2*P),Y=v=>H-22-(v-mn)/(mx-mn||1)*(H-40);
+ let d='';pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);d+=(i?`H${x.toFixed(1)}V${y.toFixed(1)}`:`M${x.toFixed(1)} ${y.toFixed(1)}`)});
+ const last=pts[pts.length-1];
+ return `<div><h4><i style="background:#2BA8E0"></i>${tr('soldeEvol',l)}</h4><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;background:#F7FAFC;border-radius:6px">
+<line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="#C9D3DD" stroke-width="1"/>
+<path d="${d}V${Y(0)}H${X(pts[0][0])}Z" fill="rgba(230,59,46,.10)"/><path d="${d}" fill="none" stroke="#E63B2E" stroke-width="2.2"/>
+<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="4" fill="#E63B2E"/><text x="${Math.min(W-P,X(last[0]))}" y="${Math.max(12,Y(last[1])-8)}" text-anchor="end" font-size="11" font-weight="700" fill="#9E2414">${fm(last[1])} DH</text>
+<text x="${P}" y="${H-6}" font-size="10" fill="#5E616A">${dfr(pts[0][0])}</text><text x="${W-P}" y="${H-6}" font-size="10" fill="#5E616A" text-anchor="end">${dfr(pts[pts.length-1][0])}</text></svg></div>`;
+}
 function bonHTML(t,l){
  const c=calc(t),T=k=>tr(k,l),sum=f=>t.gaz.reduce((a,x)=>a+num(x[f]),0);
  const tb=(cols,rows,foot)=>`<table><thead><tr>${cols.map(x=>`<th style="text-align:${x[1]?'end':'start'}">${x[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td style="text-align:${cols[i][1]?'end':'start'}">${v}</td>`).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map((v,i)=>`<td style="text-align:${cols[i][1]?'end':'start'}">${v}</td>`).join('')}</tr></tfoot>`:''}</table>`;
@@ -12,7 +30,7 @@ function bonHTML(t,l){
  const dR=t.depenses.length?t.depenses.map(x=>[esc(catL(x.cat,l)),esc(x.lib||''),num(x.q)?N(num(x.q)+' × '+typL(TYPES[+x.ty||0],l)+' = '+fm(depBVal(x))):'',N(fm(depVal(x)))]):[[T('noDpP'),'','','']];
  const info=[[T('date'),dfr(t.date)],[T('camion'),t.camion],[T('livreur'),t.livreur==='—'?T('noLiv2'):t.livreur],[T('voyages'),num(t.voyages)],[T('doublages'),num(t.doublages)]];
  const ok=Math.abs(c.ecart)<0.01,now=new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
- return `<div class="paper" lang="${l}" dir="${l==='ar'?'rtl':'ltr'}" style="font-family:${l==='ar'?"'IBM Plex Sans Arabic','Plus Jakarta Sans'":"'Plus Jakarta Sans','IBM Plex Sans Arabic'"},sans-serif"><div class="ph"><img src="logo.webp" alt="GazToday"><div style="text-align:end"><div style="font-size:17px;font-weight:800">${T('bonTitle')}</div><div style="color:#5E616A;font-size:9px">${N('N° '+esc(bonNo(t)))}</div></div></div>
+ return `<div class="paper" lang="${l}" dir="${l==='ar'?'rtl':'ltr'}" style="font-family:${l==='ar'?"'IBM Plex Sans Arabic','Plus Jakarta Sans'":"'Plus Jakarta Sans','IBM Plex Sans Arabic'"},sans-serif"><div class="ph"><img src="logo.webp" alt="GazToday"><div style="text-align:end"><div style="font-size:17px;font-weight:800">${T('bonTitle')}</div><div style="color:#5E616A;font-size:9px">${N('N° '+esc(bonNo(t)))}</div></div>${qrBox('t:'+t.id,l)}</div>
 <div class="bar"><i style="background:#2BA8E0"></i><i style="background:#F7931E"></i><i style="background:#E63B2E"></i></div>
 <div style="color:#5E616A;font-size:8.5px" dir="ltr">${COMPANY}</div>
 <div class="info">${info.map(x=>`<div><span>${x[0]}</span><b>${N(esc(x[1]))}</b></div>`).join('')}</div>
@@ -108,12 +126,19 @@ function crHTML(l){
  const mL=new Date(CP.mois+'-01T12:00').toLocaleDateString(l==='ar'?'ar-MA':'fr-FR',{month:'long',year:'numeric'});
  const scopeTxt=CP.scope==='livreur'?`${T('scLiv')} : <b>${esc(CP.liv)}</b>`:CP.scope==='client'?`${T('scCli')} : <b>${esc(B.get(ckc).name)}</b>`:`${T('scMois')} : <b>${esc(mL)}</b>`;
  const statTxt=T(CP.stat==='open'?'stOpen':CP.stat==='paid'?'stPaid':'stAll');
- let extra='';
+ let extra='',qrCli='';
  if(CP.scope==='client'){const b=B.get(ckc),pays=ledger.filter(e=>e.k==='recouvré'&&ck(e.client)===ckc).sort((a,b)=>a.date.localeCompare(b.date));
-  extra=`<div><h4><i style="background:#17803F"></i>${T('paiements')}</h4><table><thead><tr><th style="text-align:start">${T('date')}</th><th style="text-align:start">${T('livreur')}</th><th style="text-align:start">${T('camion')}</th><th style="text-align:end">${T('montant')}</th></tr></thead><tbody>${pays.length?pays.map(e=>`<tr><td>${N(dfr(e.date))}</td><td>${esc(e.livreur||'—')}</td><td>${esc(e.camion||'—')}</td><td style="text-align:end">${N(fm(e.m))}</td></tr>`).join(''):`<tr><td colspan="4">—</td></tr>`}</tbody></table></div>
-<div style="display:flex;justify-content:space-between;background:#1B1D22;color:#fff;border-radius:6px;padding:8px 10px;font-weight:800"><span>${T('soldeAct')}</span><span>${N(fm(b.a-b.r)+' DH')}</span></div>`}
+  const cl=(typeof clients!=='undefined'?clients:[]).find(x=>ck(x.nom)===ckc||(x.alias||[]).some(a=>ck(a)===ckc));
+  const evs=ledger.filter(e=>ck(e.client)===ckc).sort((a,b)=>a.date.localeCompare(b.date)||(a.k==='accordé'?-1:1));
+  const unpaid=ledger.filter(e=>e.k==='accordé'&&ck(e.client)===ckc&&A[e.id]&&A[e.id].reste>0.009).sort((a,b)=>a.date.localeCompare(b.date));
+  const due=unpaid.length?new Date(new Date(unpaid[0].date+'T12:00').getTime()+30*864e5).toISOString().slice(0,10):'';
+  const reste=b.a-b.r;
+  extra=soldeChart(evs,l)+`<div><h4><i style="background:#17803F"></i>${T('paiements')}</h4><table><thead><tr><th style="text-align:start">${T('date')}</th><th style="text-align:start">${T('livreur')}</th><th style="text-align:start">${T('camion')}</th><th style="text-align:end">${T('montant')}</th></tr></thead><tbody>${pays.length?pays.map(e=>`<tr><td>${N(dfr(e.date))}</td><td>${esc(e.livreur||'—')}</td><td>${esc(e.camion||'—')}</td><td style="text-align:end">${N(fm(e.m))}</td></tr>`).join(''):`<tr><td colspan="4">—</td></tr>`}</tbody></table></div>
+<div style="display:flex;justify-content:space-between;background:#1B1D22;color:#fff;border-radius:6px;padding:8px 10px;font-weight:800"><span>${T('soldeAct')}</span><span>${N(fm(reste)+' DH')}</span></div>
+${reste>0.009&&due?`<div class="due ${due<new Date().toISOString().slice(0,10)?'late':''}"><b>${T(due<new Date().toISOString().slice(0,10)?'dueLate':'dueBy')} ${N(dfr(due))}</b><span>${T('dueTxt')} : <b>${N(fm(reste)+' DH')}</b></span></div>`:''}`;
+  qrCli=cl?qrBox('c:'+cl.id,l):''}
  const now=new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
- return `<div class="paper" lang="${l}" dir="${l==='ar'?'rtl':'ltr'}" style="font-family:${l==='ar'?"'IBM Plex Sans Arabic','Plus Jakarta Sans'":"'Plus Jakarta Sans','IBM Plex Sans Arabic'"},sans-serif"><div class="ph"><img src="logo.webp" alt="GazToday"><div style="text-align:end"><div style="font-size:17px;font-weight:800">${T('repTitle')}</div><div style="color:#5E616A;font-size:9.5px">${T('printed')} ${N(now)}</div></div></div>
+ return `<div class="paper" lang="${l}" dir="${l==='ar'?'rtl':'ltr'}" style="font-family:${l==='ar'?"'IBM Plex Sans Arabic','Plus Jakarta Sans'":"'Plus Jakarta Sans','IBM Plex Sans Arabic'"},sans-serif"><div class="ph"><img src="logo.webp" alt="GazToday"><div style="text-align:end"><div style="font-size:17px;font-weight:800">${T('repTitle')}</div><div style="color:#5E616A;font-size:9.5px">${T('printed')} ${N(now)}</div></div>${qrCli}</div>
 <div class="bar"><i style="background:#2BA8E0"></i><i style="background:#F7931E"></i><i style="background:#E63B2E"></i></div>
 <div style="color:#5E616A;font-size:8.5px" dir="ltr">${COMPANY}</div>
 <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px"><span>${scopeTxt}</span><span style="background:#FDE7E5;color:#9E2414;font-weight:700;padding:2px 8px;border-radius:4px">${statTxt}</span></div>

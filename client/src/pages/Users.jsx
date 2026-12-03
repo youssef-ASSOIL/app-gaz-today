@@ -22,10 +22,10 @@ function UserForm({ u, onDone }) {
       <div className="modal" role="dialog" aria-modal="true">
         <h2>{u ? t('editL') + ' — ' + u.username : t('addUser')}</h2>
         <div className="seg" role="group" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
-          {['livreur', 'remorque', 'gerant', 'admin'].map((r) => <button key={r} type="button" aria-pressed={f.role === r} onClick={() => setF({ ...f, role: r })}>{t('ro2_' + r)}</button>)}
+          {['livreur', 'remorque', 'gardien', 'gerant', 'admin'].map((r) => <button key={r} type="button" aria-pressed={f.role === r} onClick={() => setF({ ...f, role: r })}>{t('ro2_' + r)}</button>)}
         </div>
         <div className="frm">
-          {(f.role === 'livreur' || f.role === 'remorque') && (
+          {(f.role === 'livreur' || f.role === 'remorque' || f.role === 'gardien') && (
             <label className="f"><span>{t('linkStaff')}</span>
               <select value={f.sid} onChange={pickStaff}><option value="">—</option>{E.getStaff().map((s) => <option key={s.id} value={s.id}>{s.id} · {s.nom}{s.camion ? ' · ' + s.camion : ''}</option>)}</select></label>
           )}
@@ -52,7 +52,7 @@ export default function Users() {
   const [err, setErr] = useState('');
   const load = () => api('/api/users').then(setList).catch((e) => setErr(e.message));
   useEffect(() => { load(); }, []);
-  const RC = { admin: 'pa', gerant: 'po', livreur: 'pr2', remorque: 'pr2' };
+  const RC = { admin: 'pa', gerant: 'po', livreur: 'pr2', remorque: 'pr2', gardien: 'pr2' };
   return (
     <div className="wrap2">
       <section className="card">

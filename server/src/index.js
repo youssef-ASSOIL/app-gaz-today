@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 // Serveur Express GazToday : API REST + fichiers du client React (après "npm run build").
 import express from 'express';
 import cors from 'cors';
@@ -6,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDb, KEYS } from './db.js';
 import { createAuth } from './auth.js';
+import { loadVapid, sendPush, nowMa } from './push.js';
 import { lireBL, apiKey, MODELS, normalise, controles } from './blread.js';
 import { parsePdf, parsePortail } from './afriquia.js';
 
@@ -23,6 +25,7 @@ if (fs.existsSync(envFile)) {
 const PORT = Number(process.env.PORT) || 4000;
 const DATA_DIR = path.resolve(path.join(__dirname, '..'), process.env.DATA_DIR || './data');
 const db = createDb(DATA_DIR);
+await db.ready; // PostgreSQL chargé (ou repli sur db.json) avant de servir
 const auth = createAuth(DATA_DIR);
 
 const app = express();
@@ -35,13 +38,24 @@ fs.mkdirSync(UP_DIR, { recursive: true });
 app.use('/api/files', express.static(UP_DIR, { maxAge: '30d', fallthrough: false }));
 
 // connexion obligatoire (sauf santé, connexion et photos)
+// anti-force brute : 8 essais ratés par adresse IP en 15 min, puis blocage 15 min
+const FAILS = new Map();
+app.set('trust proxy', 'loopback');
 app.post('/api/login', (req, res) => {
+  const ip = req.ip || '?', now = Date.now();
+  const f = FAILS.get(ip);
+  if (f && f.n >= 8 && now - f.t < 15 * 60e3) return res.status(429).json({ error: 'Trop d’essais. Réessayez dans 15 minutes.' });
   const r = auth.login(req.body && req.body.username, req.body && req.body.password);
-  if (!r) return res.status(401).json({ error: 'Identifiant ou mot de passe incorrect' });
+  if (!r) {
+    const g = f && now - f.t < 15 * 60e3 ? f : { n: 0, t: now };
+    g.n++; FAILS.set(ip, g);
+    return res.status(401).json({ error: 'Identifiant ou mot de passe incorrect' });
+  }
+  FAILS.delete(ip);
   res.json(r);
 });
 app.use('/api', (req, res, next) => {
-  if (req.path === '/health' || req.path === '/login' || req.path.startsWith('/files/')) return next();
+  if (req.path === '/health' || req.path === '/login' || req.path === '/push/inbox' || req.path.startsWith('/files/')) return next();
   const h = req.get('authorization') || '';
   const u = auth.verify(h.startsWith('Bearer ') ? h.slice(7) : '');
   if (!u) return res.status(401).json({ error: 'Connexion requise' });
@@ -65,13 +79,25 @@ app.put('/api/me/password', (req, res) => {
 });
 
 // espace livreur : ce dont il a besoin pour remplir sa feuille, sans les finances de la société
-app.get('/api/liv/context', only('livreur', 'remorque', 'admin', 'gerant'), (req, res) => {
+app.get('/api/liv/context', only('livreur', 'remorque', 'gardien', 'admin', 'gerant'), (req, res) => {
   const staff = (db.get('gt_staff') || []).find((s) => s.id === req.user.sid) || null;
   const pref = staff && staff.pref ? staff.pref : '';
+  // combien de fois ce livreur a déjà travaillé avec chaque client (crédits, vides, ventes de bouteilles, fer9) → les plus fréquents d'abord
+  const nk = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const me = staff ? nk(staff.nom) : '';
+  const fq = new Map(), bump = (k) => { if (k) fq.set(k, (fq.get(k) || 0) + 1); };
+  if (me) ['gt_ledger', 'gt_vides', 'gt_bt', 'gt_fer9'].forEach((key) => (db.get(key) || []).forEach((e) => {
+    if (nk(e.livreur) !== me) return;
+    const nm = e.client || e.cl;
+    if (e.cid) bump('#' + e.cid); else if (nm) bump(nk(nm));
+  }));
   const clients = (db.get('gt_clients') || []).filter((c) => c.actif !== false)
-    .map((c) => ({ id: c.id, code: (c.pref ? c.pref + '-' : '') + c.id, nom: c.nom, tel: c.tel || '', mine: !!pref && c.pref === pref }))
-    .sort((a, b) => (b.mine - a.mine) || a.nom.localeCompare(b.nom));
-  res.json({ user: auth.pub(req.user), staff: staff && { id: staff.id, nom: staff.nom, camion: staff.camion || '', pref }, tarifs: db.get('gt_tarifs') || null, clients });
+    .map((c) => ({ id: c.id, code: (c.pref ? c.pref + '-' : '') + c.id, nom: c.nom, tel: c.tel || '', mine: !!pref && c.pref === pref,
+      n: (fq.get('#' + c.id) || 0) + (fq.get(nk(c.nom)) || 0) + (c.alias || []).reduce((a, x) => a + (fq.get(nk(x)) || 0), 0) }))
+    .sort((a, b) => (b.n - a.n) || (b.mine - a.mine) || a.nom.localeCompare(b.nom));
+  const livreurs = (db.get('gt_staff') || []).filter((s) => s.actif !== false && s.role === 'livreur' && (!staff || s.id !== staff.id)).map((s) => ({ id: s.id, nom: s.nom }));
+  const partners = req.user.role === 'livreur' || req.user.role === 'remorque' ? [] : (db.get('gt_partners') || []).filter((p) => p.actif !== false).map((p) => ({ id: p.id, name: p.name }));
+  res.json({ user: auth.pub(req.user), staff: staff && { id: staff.id, nom: staff.nom, camion: staff.camion || '', pref }, tarifs: db.get('gt_tarifs') || null, clients, livreurs, partners });
 });
 // crédits des clients du livreur — lecture seule (calculés côté serveur, rien n'est modifiable ici)
 app.get('/api/liv/credits', only('livreur', 'remorque', 'admin', 'gerant'), (req, res) => {
@@ -91,8 +117,8 @@ app.get('/api/liv/credits', only('livreur', 'remorque', 'admin', 'gerant'), (req
     if (!b) { b = { c, nom: c ? c.nom : e.client, a: 0, r: 0, mine: false, mov: [] }; B.set(k, b); }
     const m = Number(e.m) || 0;
     if (e.k === 'accordé') b.a += m; else b.r += m;
-    if (nomL && ck(e.livreur) === nomL) b.mine = true;
-    b.mov.push({ date: e.date, k: e.k === 'accordé' ? 'a' : 'r', q: Number(e.q) || 0, dh: Number(e.dh) || 0, m, liv: e.livreur || '' });
+    if (nomL && (ck(e.livreur) === nomL || ck(e.pour) === nomL)) b.mine = true;
+    b.mov.push({ date: e.date, k: e.k === 'accordé' ? 'a' : 'r', q: Number(e.q) || 0, dh: Number(e.dh) || 0, m, liv: e.livreur || '', pour: e.pour || '' });
   }
   const all = req.user.role !== 'livreur' && !staff;
   const out = [];
@@ -138,6 +164,7 @@ app.post('/api/liv/decl', only('livreur', 'remorque', 'admin', 'gerant'), async 
     // départ déjà validé par le gérant : seul le retour (pleines, BL, chèque) peut encore être complété
     data = { ...data, dateDep: d.data.dateDep, rem: d.data.rem, vi: d.data.vi, df: d.data.df };
   } else if (d && d.status !== 'envoyee') return res.status(409).json({ error: 'Déjà traitée par le gérant' });
+  const nouvelle = !d;
   if (!d) { d = { id: 'D' + Date.now(), uid: req.user.id, cree: now }; L.push(d); }
   if (kind === 'rem' && d.data) ['blDoc', 'pl', 'ret', 'bl', 'dateRet', 'chqM', 'chqN', 'chqPhoto', 'noteRet', 'retour'].forEach((k) => { if (d.data[k] !== undefined && data[k] === undefined) data = { ...data, [k]: d.data[k] }; });
   const keep = d.status === 'depart' ? 'depart' : 'envoyee';
@@ -147,9 +174,145 @@ app.post('/api/liv/decl', only('livreur', 'remorque', 'admin', 'gerant'), async 
   });
   await db.set('gt_decl', L);
   res.json(d);
+  if (req.user.role !== 'admin' && req.user.role !== 'gerant') notifyStaff({
+    title: (kind === 'rem' ? '🚛 ' : '📥 ') + d.livreur + (nouvelle ? ' a envoyé sa feuille' : ' a modifié sa feuille'),
+    body: (kind === 'rem' ? 'Remorque' : 'Tournée') + ' du ' + d.date.split('-').reverse().join('/') + (d.camion ? ' · ' + d.camion : '') + ' — à vérifier et clôturer', url: '/#tournee', tag: 'decl-' + d.id, prio: 'warn' });
 });
 
-app.get('/api/health', (req, res) => res.json({ ok: true, time: new Date().toISOString() }));
+// ---- rappel du soir sur le téléphone (Web Push) ----
+const VAPID = loadVapid(DATA_DIR);
+const RAPPEL_H = Number(process.env.GT_RAPPEL || 19); // 19:00 heure du Maroc
+app.get('/api/push/key', (req, res) => res.json({ key: VAPID.publicKey, h: RAPPEL_H }));
+async function subscribe(req, res) {
+  const s = (req.body || {}).sub;
+  if (!s || typeof s.endpoint !== 'string' || !/^https:\/\//.test(s.endpoint)) return res.status(400).json({ error: 'Abonnement invalide' });
+  const P = db.get('gt_push') || {};
+  const L = (P[req.user.id] || []).filter((x) => x.endpoint !== s.endpoint);
+  L.push({ endpoint: s.endpoint, keys: s.keys || {}, at: new Date().toISOString() });
+  P[req.user.id] = L.slice(-5);
+  await db.set('gt_push', P); res.json({ ok: true });
+}
+app.post('/api/liv/push', only('livreur', 'remorque', 'gardien'), subscribe);
+app.post('/api/push/sub', subscribe); // tout compte connecté (gérant, admin…)
+app.get('/api/push/moi', (req, res) => res.json({ n: ((db.get('gt_push') || {})[req.user.id] || []).length }));
+
+// ---- boîte de notifications : le texte est gardé ici ; le téléphone le récupère au moment du « push » ----
+// (le push lui-même est vide, donc pas besoin de chiffrer : l'adresse d'abonnement sert de clé)
+const INBOX = new Map(); // endpoint → [{ id, title, body, url, tag, prio, at }]
+async function notify(uid, msg) {
+  const P = db.get('gt_push') || {}; const subs = P[uid] || [];
+  if (!subs.length) return 0;
+  const m = { id: 'n' + Date.now() + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), url: '/', tag: 'gt', prio: 'info', ...msg };
+  const garde = []; let ok = 0;
+  for (const s of subs) {
+    const L = INBOX.get(s.endpoint) || []; L.push(m); INBOX.set(s.endpoint, L.slice(-8));
+    const c = await sendPush(VAPID, s);
+    if (c === 404 || c === 410) INBOX.delete(s.endpoint); else { garde.push(s); if (c >= 200 && c < 300) ok++; }
+  }
+  if (garde.length !== subs.length) { P[uid] = garde; await db.set('gt_push', P); }
+  return ok;
+}
+const staffIds = () => auth.list().filter((u) => (u.role === 'admin' || u.role === 'gerant') && u.actif !== false).map((u) => u.id);
+const notifyStaff = (msg) => Promise.all(staffIds().map((id) => notify(id, msg))).catch((e) => console.error('notif', e.message));
+app.post('/api/push/inbox', (req, res) => {
+  const ep = String((req.body || {}).endpoint || '');
+  const L = INBOX.get(ep) || []; INBOX.delete(ep);
+  res.json(L);
+});
+app.get('/api/push/etat', STAFF, (req, res) => {
+  const P = db.get('gt_push') || {};
+  res.json({ h: RAPPEL_H, users: auth.list().filter((u) => (P[u.id] || []).length).map((u) => ({ id: u.id, nom: u.nom || u.username, role: u.role })) });
+});
+// chaque minute : à l'heure du rappel, une fois par jour, on prévient les livreurs qui n'ont pas encore envoyé la feuille du jour
+const rappelFile = path.join(DATA_DIR, 'rappel.json');
+let rappelFait = (() => { try { return JSON.parse(fs.readFileSync(rappelFile, 'utf8')).date || ''; } catch (e) { return ''; } })();
+async function rappelSoir(force) {
+  const n = nowMa();
+  if (!force && (n.h < RAPPEL_H || n.h >= 23 || rappelFait === n.date)) return null;
+  rappelFait = n.date; try { fs.writeFileSync(rappelFile, JSON.stringify({ date: n.date })); } catch (e) { /* */ }
+  const P = db.get('gt_push') || {}, D = db.get('gt_decl') || [];
+  let envoyes = 0, morts = 0;
+  for (const u of auth.list().filter((x) => x.role === 'livreur' && x.actif !== false)) {
+    if (!(P[u.id] || []).length) continue;
+    if (D.some((d) => d.uid === u.id && d.date === n.date)) continue; // feuille déjà envoyée aujourd'hui
+    const avant = (P[u.id] || []).length;
+    envoyes += await notify(u.id, { title: 'GazToday — ورقة النهار', body: 'ما صيفطتيش الورقة ديال اليوم. عمرها وصيفطها للجيرون 🙏', url: '/', tag: 'gt-rappel', prio: 'warn' });
+    morts += avant - ((db.get('gt_push') || {})[u.id] || []).length;
+  }
+  console.log(`Rappel du soir (${n.date}) : ${envoyes} notification(s) envoyée(s)${morts ? ', ' + morts + ' abonnement(s) expiré(s) retiré(s)' : ''}`);
+  return { envoyes, morts };
+}
+// alertes calculées par l'application du gérant (stock bas, papiers des camions…) → gardées pour le résumé du matin
+// et une notification immédiate pour chaque nouvelle alerte rouge (une fois par jour)
+app.post('/api/push/alertes', STAFF, async (req, res) => {
+  const b = req.body || {}, n = nowMa();
+  const L = (Array.isArray(b.items) ? b.items : []).slice(0, 30).map((x) => ({ k: String(x.k || '').slice(0, 80), lv: x.lv === 'crit' ? 'crit' : x.lv === 'warn' ? 'warn' : 'info', tx: String(x.tx || '').slice(0, 200), url: String(x.url || '/').slice(0, 40) }));
+  const prev = db.get('gt_alertes') || {}, deja = prev.date === n.date ? new Set(prev.vus || []) : new Set();
+  const nouv = L.filter((x) => x.lv === 'crit' && !deja.has(x.k));
+  nouv.forEach((x) => deja.add(x.k));
+  await db.set('gt_alertes', { date: n.date, at: new Date().toISOString(), items: L, vus: [...deja] });
+  res.json({ ok: true, nouvelles: nouv.length });
+  for (const x of nouv) await notifyStaff({ title: '🔴 Urgent', body: x.tx, url: x.url, tag: 'al-' + x.k, prio: 'crit' });
+});
+// résumé du matin (08:00 heure du Maroc) pour le gérant
+const RESUME_H = Number(process.env.GT_RESUME || 8);
+const resumeFile = path.join(DATA_DIR, 'resume.json');
+let resumeFait = (() => { try { return JSON.parse(fs.readFileSync(resumeFile, 'utf8')).date || ''; } catch (e) { return ''; } })();
+async function resumeMatin(force) {
+  const n = nowMa();
+  if (!force && (n.h < RESUME_H || n.h >= 12 || resumeFait === n.date)) return null;
+  resumeFait = n.date; try { fs.writeFileSync(resumeFile, JSON.stringify({ date: n.date })); } catch (e) { /* */ }
+  const D = (db.get('gt_decl') || []).filter((d) => d.status === 'envoyee');
+  const f = D.filter((d) => d.kind !== 'gard').length, g = D.filter((d) => d.kind === 'gard').length;
+  const A = (db.get('gt_alertes') || {}).items || [];
+  const parts = [];
+  if (f) parts.push(f + ' feuille(s) à clôturer');
+  if (g) parts.push(g + ' demande(s) du gardien');
+  A.filter((x) => x.lv === 'crit').slice(0, 3).forEach((x) => parts.push(x.tx));
+  if (A.filter((x) => x.lv === 'warn').length) parts.push(A.filter((x) => x.lv === 'warn').length + ' point(s) à surveiller');
+  const body = parts.length ? parts.join(' · ') : 'Tout est en ordre. Bonne journée !';
+  await notifyStaff({ title: '☀️ Bonjour — GazToday', body, url: '/#accueil', tag: 'resume', prio: parts.length ? 'warn' : 'info' });
+  console.log('Résumé du matin envoyé :', body);
+  return { body };
+}
+setInterval(() => { rappelSoir().catch((e) => console.error('rappel', e.message)); resumeMatin().catch((e) => console.error('resume', e.message)); }, 60000).unref();
+app.post('/api/push/resume', STAFF, async (req, res) => { try { res.json(await resumeMatin(true)); } catch (e) { res.status(500).json({ error: e.message }); } });
+app.post('/api/push/test', async (req, res) => { const n = await notify(req.user.id, { title: '🔔 GazToday', body: 'Les notifications marchent sur cet appareil ✓', url: '/', tag: 'test', prio: 'info' }); res.json({ ok: n > 0, n }); });
+app.post('/api/push/maintenant', STAFF, async (req, res) => { try { res.json(await rappelSoir(true)); } catch (e) { res.status(500).json({ error: e.message }); } });
+
+// messages du gérant → livreurs, remorques, gardien (lecture + « vu »)
+const msgsFor = (u) => {
+  const lim = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10), vu = db.get('gt_msgs_vu') || {};
+  return (db.get('gt_msgs') || []).filter((m) => m.date >= lim && (m.to === 'all' || m.to === u.sid || m.to === 'role:' + u.role))
+    .map((m) => ({ id: m.id, date: m.date, at: m.at, text: m.text, from: m.from || '', vu: !!(vu[m.id] && vu[m.id][u.id]) })).sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 20);
+};
+app.get('/api/liv/msgs', only('livreur', 'remorque', 'gardien'), (req, res) => res.json(msgsFor(req.user)));
+app.post('/api/liv/msgs/vu', only('livreur', 'remorque', 'gardien'), async (req, res) => {
+  const id = String((req.body || {}).id || ''); if (!id) return res.status(400).json({ error: 'id manquant' });
+  const vu = db.get('gt_msgs_vu') || {}; vu[id] = { ...(vu[id] || {}), [req.user.id]: new Date().toISOString() };
+  await db.set('gt_msgs_vu', vu); res.json({ ok: true });
+});
+app.get('/api/msgs/vu', STAFF, (req, res) => res.json({ vu: db.get('gt_msgs_vu') || {}, users: auth.list().map((u) => ({ id: u.id, nom: u.nom, sid: u.sid, role: u.role, actif: u.actif })) }));
+
+// gardien du dépôt : stock compté, ventes au dépôt, crédits — tout reste « en attente » jusqu'à validation du gérant
+app.get('/api/gard/ops', only('gardien', 'admin', 'gerant'), (req, res) => {
+  res.json((db.get('gt_decl') || []).filter((d) => d.kind === 'gard' && d.uid === req.user.id).slice(-60).reverse());
+});
+app.post('/api/gard/op', only('gardien', 'admin', 'gerant'), async (req, res) => {
+  const b = req.body || {};
+  if (!['inv', 'vente', 'credit', 'ech'].includes(b.type)) return res.status(400).json({ error: 'Type inconnu' });
+  const L = db.get('gt_decl') || [];
+  const staff = (db.get('gt_staff') || []).find((s) => s.id === req.user.sid);
+  const now = new Date().toISOString();
+  const d = { id: 'G' + Date.now(), uid: req.user.id, kind: 'gard', type: b.type, sid: req.user.sid || '', livreur: staff ? staff.nom : (req.user.nom || req.user.username),
+    camion: '', date: /^\d{4}-\d{2}-\d{2}$/.test(b.date || '') ? b.date : now.slice(0, 10), data: b.data || {}, status: 'envoyee', cree: now, maj: now };
+  L.push(d);
+  await db.set('gt_decl', L);
+  res.json(d);
+  const TY = { inv: 'stock compté', vente: 'vente au dépôt', credit: 'crédit donné', ech: 'échange étrangères' };
+  notifyStaff({ title: '🛡️ ' + d.livreur + ' : ' + (TY[d.type] || d.type), body: 'Demande du gardien à valider', url: '/#stock', tag: 'gard-' + d.id, prio: 'warn' });
+});
+app.get('/api/health', (req, res) => res.json({ ok: true, time: new Date().toISOString(), db: db.status().mode }));
 
 // toute la base (chargée au démarrage du client)
 // feuilles des livreurs (gérant / admin)
@@ -311,6 +474,36 @@ try {
   if (ch) { db.set('gt_staff', staff); console.log('Personnel : fonctions / matricules mis à jour depuis les comptes'); }
 } catch (e) { console.error('sync personnel', e.message); }
 
-app.listen(PORT, () => {
+// au démarrage (une seule fois) : Hamid, gardien du dépôt 24h/24 → fiche Personnel + compte « hamid » (rôle gardien).
+// Le compte est créé avec un code aléatoire inconnu : le gérant lui choisit son code dans « Utilisateurs ».
+try {
+  const staff = db.get('gt_staff') || [];
+  let s = staff.find((x) => x.role === 'gardien' || /^hamid$/i.test(String(x.nom).trim()));
+  if (!s) {
+    const n = staff.reduce((m, x) => Math.max(m, parseInt(String(x.id).replace(/\D/g, ''), 10) || 0), 0) + 1;
+    s = { id: 'L' + String(n).padStart(3, '0'), nom: 'Hamid', role: 'gardien', tel: '', cin: '', alias: [], actif: true, cree: new Date().toISOString().slice(0, 10), camion: '', pref: '' };
+    db.set('gt_staff', [...staff, s]); console.log('Personnel : Hamid (gardien) ajouté →', s.id);
+  }
+  if (!auth.list().some((u) => u.role === 'gardien' || u.sid === s.id || /^hamid$/i.test(u.username))) {
+    const r = auth.add({ username: 'hamid', nom: s.nom, role: 'gardien', sid: s.id, password: crypto.randomBytes(24).toString('hex') });
+    console.log(r.err ? 'Compte Hamid : ' + r.err : 'Compte « hamid » (gardien) créé — choisir son code dans Utilisateurs');
+  }
+} catch (e) { console.error('compte gardien', e.message); }
+
+// changements ponctuels demandés par le gérant (appliqués une seule fois, notés dans data/migrations.json)
+try {
+  const mf = path.join(path.dirname(db.file), 'migrations.json');
+  const done = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : [];
+  const run = (id, fn) => { if (done.includes(id)) return; fn(); done.push(id); fs.writeFileSync(mf, JSON.stringify(done, null, 1)); console.log('Migration appliquée :', id); };
+  // 2026-12 : Azzouz ne travaille plus (remplacé par Redouane) → fiche et compte désactivés, son historique reste
+  run('2026-12-azzouz-inactif', () => {
+    const staff = db.get('gt_staff') || [];
+    const s = staff.find((x) => /^azzouz$/i.test(String(x.nom).trim()));
+    if (s && s.actif !== false) { s.actif = false; db.set('gt_staff', staff); }
+    auth.list().filter((u) => (s && u.sid === s.id) || /^azzouz$/i.test(u.username)).forEach((u) => { if (u.actif) auth.update(u.id, { actif: false }); });
+  });
+} catch (e) { console.error('migrations', e.message); }
+
+app.listen(PORT, process.env.HOST || '0.0.0.0', () => {
   console.log(`GazToday API → http://localhost:${PORT}  (base : ${db.file})`);
 });

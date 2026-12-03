@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import * as E from '../engine/engine.js';
+import GardPanel from '../components/GardPanel.jsx';
+import { play } from '../components/sound.js';
 import ClientPicker from '../components/ClientPicker.jsx';
 import PayForm from '../components/PayForm.jsx';
 import DeclPanel, { markDecl } from '../components/DeclPanel.jsx';
@@ -90,7 +92,7 @@ export default function Tournee({ cur, setCur }) {
     const r = E.saveTour(cur);
     if (r.err) { E.toast(t('saveBlocked') + r.err.join(', ')); return; }
     setCur(clone(r.tour)); E.toast(t('tSaved'));
-    if (r.tour.declId) markDecl(r.tour.declId, 'traitee', r.tour.id).then(() => { E.toast(t('declDone')); window.dispatchEvent(new Event('gt:decl')); }).catch(() => {});
+    if (r.tour.declId) markDecl(r.tour.declId, 'traitee', r.tour.id).then(() => { E.toast(t('declDone')); play('done'); window.dispatchEvent(new Event('gt:decl')); }).catch(() => {});
   };
   const day = E.getJournal().filter((x) => x.date === cur.date);
   const J = { g: 0, d: 0, c: 0, n: 0, v: 0, e: 0 };
@@ -107,6 +109,7 @@ export default function Tournee({ cur, setCur }) {
   return (
     <div className="wrap">
       <DeclPanel setCur={setCur} />
+      <GardPanel />
       {cur.declId && <div className="card" style={{ gridColumn: '1/-1', padding: '10px 16px' }}><b>{t('declFrom')}</b> · {cur.livreur} · {E.dfr(cur.date)} — {t('declLoaded')}</div>}
       <div className="col">
         {/* 1. Tournée */}
@@ -158,7 +161,7 @@ export default function Tournee({ cur, setCur }) {
           <div className="rows">
             {cur.bt2.length ? cur.bt2.map((x, i) => {
               const r = c.B2[i];
-              const pill = <span className={'pill ' + (x.k === 'achat' ? 'pr2' : x.k === 'vente' ? 'pa' : 'po')} style={{ justifySelf: 'start' }}>{t(x.cr ? 'bkVC' : BKL[x.k])}</span>;
+              const pill = <span className={'pill ' + (x.don ? 'pr2' : x.k === 'achat' ? 'pr2' : x.k === 'vente' ? 'pa' : 'po')} style={{ justifySelf: 'start' }}>{t(x.don ? 'bkDon' : x.cr ? 'bkVC' : BKL[x.k])}</span>;
               const g = <b style={{ color: gainColor(r.gain) }}><Num>{signed(r.gain)}</Num></b>;
               if (x.k === 'echange') {
                 const cell = (f, s) => (
@@ -178,6 +181,22 @@ export default function Tournee({ cur, setCur }) {
                   </div>
                 );
               }
+              if (x.don) return (
+                <div key={i} className="vcr">
+                  <div className="row btr">
+                    {pill}
+                    <select aria-label={t('taille')} {...field('bt2', i, 'ty')}>{E.BS.map((s) => <option key={s} value={s}>{ty(s)}</option>)}</select>
+                    <input type="number" min="0" step="1" placeholder={t('qte')} aria-label={t('qte')} {...field('bt2', i, 'q')} />
+                    <span />
+                    <span className="note" style={{ margin: 0 }}>{t('donGaz')} <Num>{fm(r.gv)}</Num> · {t('donEmb')} <Num>{fm(r.val)}</Num></span>
+                    <DelBtn onClick={() => upd((n) => { n.bt2.splice(i, 1); })} />
+                  </div>
+                  <div className="vcr2">
+                    <ClientPicker row={cur.bt2[i]} onPick={(cl, cid) => upd((n) => { n.bt2[i].cl = cl; n.bt2[i].cid = cid; })} />
+                    <span className="note" style={{ margin: 0, gridColumn: 'span 2' }}>{t('donA')} : <b>{r.cl || '—'}</b> · {t('donNote')}</span>
+                  </div>
+                </div>
+              );
               const mL = t(x.cr ? 'prixTot' : x.k === 'achat' ? 'mPaye' : 'mRecu');
               const main = (
                 <div className="row btr" key={i}>
@@ -203,8 +222,8 @@ export default function Tournee({ cur, setCur }) {
             }) : <div className="empty">{t('noBt')}</div>}
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
-            {[['achat', 'addBA'], ['vente', 'addBV'], ['venteCr', 'addBVC'], ['echange', 'addBE']].map(([k, l]) => (
-              <Btn s key={k} onClick={() => upd((n) => { n.bt2.push(k === 'echange' ? { k: 'echange', o: [0, 0, 0, 0], n: [0, 0, 0, 0] } : k === 'venteCr' ? { k: 'vente', cr: 1, ty: 2, q: '', m: '', av: '', cl: '', cid: '' } : { k, ty: 2, q: '', m: '' }); })}>{t(l)}</Btn>
+            {[['achat', 'addBA'], ['vente', 'addBV'], ['venteCr', 'addBVC'], ['don', 'addBDon'], ['echange', 'addBE']].map(([k, l]) => (
+              <Btn s key={k} onClick={() => upd((n) => { n.bt2.push(k === 'echange' ? { k: 'echange', o: [0, 0, 0, 0], n: [0, 0, 0, 0] } : k === 'venteCr' ? { k: 'vente', cr: 1, ty: 2, q: '', m: '', av: '', cl: '', cid: '' } : k === 'don' ? { k: 'vente', don: 1, ty: 2, q: '', m: 0, cl: '', cid: '' } : { k, ty: 2, q: '', m: '' }); })}>{t(l)}</Btn>
             ))}
           </div>
           <p className="note">{t('btNote')}</p>
@@ -221,6 +240,12 @@ export default function Tournee({ cur, setCur }) {
                 <select aria-label={t('taille')} value={cr.ty === undefined || cr.ty === '' ? 2 : cr.ty} onChange={(e) => { const v = +e.target.value; upd((n) => { n.credits[i].ty = v; }); }}>{[2, 1, 0, 3, 4].map((j) => <option key={j} value={j}>{E.typL(E.TYPES[j])}</option>)}</select>
                 <input type="number" min="0" placeholder={t('qte')} aria-label={t('qte')} value={cr.q || ''} onChange={(e) => { const v = e.target.value; upd((n) => { n.credits[i].q = v; }); }} />
                 <input type="number" min="0" step="0.01" placeholder={t('dh')} aria-label={t('dh')} value={cr.dh || ''} onChange={(e) => { const v = e.target.value; upd((n) => { n.credits[i].dh = v; }); }} />
+                {cr.k === 'recouvré' && cr.other && (
+                  <select aria-label={t('crPour')} title={t('crPour')} value={cr.pour || ''} onChange={(e) => { const v = e.target.value; upd((n) => { n.credits[i].pour = v; }); }} style={{ gridColumn: '1 / -2', justifySelf: 'start', minWidth: 220 }}>
+                    <option value="">{t('crPour')} : —</option>
+                    {E.getStaff().filter((s) => s.role === 'livreur' && s.actif !== false && s.nom !== cur.livreur).map((s) => <option key={s.id} value={s.nom}>{t('crPour')} : {s.nom}</option>)}
+                  </select>
+                )}
                 <DelBtn onClick={() => upd((n) => { n.credits.splice(i, 1); })} />
               </div>
             )) : <div className="empty">{t('noCr')}</div>}
@@ -228,6 +253,7 @@ export default function Tournee({ cur, setCur }) {
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
             <Btn s onClick={() => upd((n) => { n.credits.push({ k: 'accordé', cl: '', q: 0, dh: 0 }); })}>{t('addA')}</Btn>
             <Btn s onClick={() => upd((n) => { n.credits.push({ k: 'recouvré', cl: '', q: 0, dh: 0 }); })}>{t('addR')}</Btn>
+            <Btn s onClick={() => upd((n) => { n.credits.push({ k: 'recouvré', cl: '', q: 0, dh: 0, other: 1, pour: '' }); })}>{t('addRO')}</Btn>
             <Btn s onClick={() => upd((n) => { n.vides.push({ k: 'pleine', cl: '', ty: 2, q: 0 }); })}>{t('addVP')}</Btn>
           </div>
         </section>

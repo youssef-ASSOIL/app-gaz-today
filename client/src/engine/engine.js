@@ -157,7 +157,7 @@ nbOp:'عملية',rEsp:'+ زيادات مستلمة (تبادل القنينات
 });
 Object.assign(I18N.fr,{
 tabSt:'Stock',stPl:'Pleines',stVi:'Vides',stDf:'Défectueuses',stRoute:'Dans la remorque (en attente)',stCli2:'Vides chez les clients',stTotE:'Total emballages',
-fInv:'Inventaire',fRemIn:'+ Reçues de la remorque',fTourOut:'− Sorties des camions (sortie − retour)',fTourVi:'+ Retour des tournées (après ventes et échanges)',fRemOut:'− Envoyées avec la remorque',fBt:'± Achats / ventes / échanges (hors tournées)',fEtrP:'± Échanges avec les partenaires (étrangères)',fTourDf:'+ Déclarées en tournée',stEq:'= Stock',
+fInv:'Inventaire',fRemIn:'+ Reçues de la remorque',fTourOut:'− Sorties des camions (sortie − retour)',fTourVi:'+ Retour des tournées (après ventes et échanges)',fRemOut:'− Envoyées avec la remorque',fBt:'± Achats / ventes / échanges (hors tournées)',fEtrP:'± Échanges avec les partenaires (étrangères)',stMoment:'Moment du comptage',crPour:'Crédit de',crPourMoi:'ce livreur',crPourL:'pour',addRO:'+ Recouvrement (crédit d’un autre livreur)',stDebut:'Début de journée (avant les tournées du jour)',stFin:'Fin de journée (après les tournées du jour)',stInvNote:'Le stock repart de ce comptage : les clôtures ou opérations datées d’avant ne le changent plus.',fTourDf:'+ Déclarées en tournée',stEq:'= Stock',
 remT:'Remorque — Jorf El Melha',remDep:'+ Départ remorque',remVal:'Valider l’arrivée',remName:'Remorque / chauffeur',envVi:'Vides envoyés',envDf:'Défectueuses envoyées',recPl:'Pleines reçues',bl:'N° BL / BC',dateDep:'Départ',dateRet:'Arrivée',
 enAtt:'En attente',stRecu:'Reçue',ecartRem:'Écart',coutAf:'Coût Afriquia estimé',noRem:'Aucun voyage de remorque.',delRem:'Annuler le départ',
 remNote:'Au départ, les vides et les défectueuses sortent du stock et restent « en attente ». À l’arrivée, validez : les pleines reçues entrent en stock.',
@@ -168,7 +168,7 @@ stFlow:'Détail du calcul',remHist:'Voyages de la remorque',remInfoDep:'Envoyé'
 });
 Object.assign(I18N.ar,{
 tabSt:'المخزون',stPl:'العامرة',stVi:'الفارغة',stDf:'المعيبة',stRoute:'في المقطورة (في الانتظار)',stCli2:'الفارغ عند الزبناء',stTotE:'مجموع الأغلفة',
-fInv:'الجرد',fRemIn:'+ المستلمة من المقطورة',fTourOut:'− خروج الشاحنات (خروج − مرتجع)',fTourVi:'+ الراجع من الجولات (من بعد البيع والتبدال)',fRemOut:'− المرسلة مع المقطورة',fBt:'± شراء / بيع / تبادل (من غير الجولات)',fEtrP:'± التبدال مع الشركاء (الطرونجي)',fTourDf:'+ المصرح بها في الجولة',stEq:'= المخزون',
+fInv:'الجرد',fRemIn:'+ المستلمة من المقطورة',fTourOut:'− خروج الشاحنات (خروج − مرتجع)',fTourVi:'+ الراجع من الجولات (من بعد البيع والتبدال)',fRemOut:'− المرسلة مع المقطورة',fBt:'± شراء / بيع / تبادل (من غير الجولات)',fEtrP:'± التبدال مع الشركاء (الطرونجي)',stMoment:'وقت الحساب',crPour:'الكريدي ديال',crPourMoi:'هاد الموزع',crPourL:'ديال',addRO:'+ خلاص كريدي ديال موزع آخر',stDebut:'بداية النهار (قبل جولات النهار)',stFin:'آخر النهار (من بعد جولات النهار)',stInvNote:'الستوك كيبدا من هاد الحساب: الكلوتورات والعمليات ديال قبل ما بقاوش كيبدلوه.',fTourDf:'+ المصرح بها في الجولة',stEq:'= المخزون',
 remT:'المقطورة — الجرف الملحة',remDep:'+ خروج المقطورة',remVal:'تأكيد الوصول',remName:'المقطورة / السائق',envVi:'الفارغ المرسل',envDf:'المعيب المرسل',recPl:'العامرة المستلمة',bl:'رقم الوصل',dateDep:'الخروج',dateRet:'الوصول',
 enAtt:'في الانتظار',stRecu:'مستلمة',ecartRem:'الفرق',coutAf:'كلفة أفريقيا التقديرية',noRem:'لا توجد رحلات للمقطورة.',delRem:'إلغاء الخروج',
 remNote:'عند الخروج، يخرج الفارغ والمعيب من المخزون ويبقى «في الانتظار». عند الوصول، أكد الاستلام: تدخل العامرة المستلمة إلى المخزون.',
@@ -186,7 +186,7 @@ saveBlocked:'Enregistrement bloqué — clients sans fiche : ',actifL:'Actif',in
 soldeCr:'Solde crédit',videsChez:'Vides chez lui',f9Tot:'Fer9',amTot:'L3amer',lastAct:'Dernière activité',histo:'Historique complet',
 crA:'Crédit accordé',crR:'Crédit recouvré',vd_laisse:'Vide laissé',vd_recup:'Vide récupéré',vd_pleine:'Pleine sans vide',f9:'Fer9',am:'L3amer',
 nbTours:'Tournées',ventesGaz:'Ventes gaz',netTot:'Net à verser',verseTot:'Versé',manqueTot:'Manque cumulé',excesTot:'Excédent cumulé',avances:'Avances salaire',crAcc:'Crédits accordés',crRec:'Crédits recouvrés',
-ro_livreur:'Livreur',ro_aide:'Aide',ro_chauffeur:'Chauffeur',ro_remorque:'Chauffeur remorque',ro_gerant:'Gérant',ro_autre:'Autre',fiche:'Fiche',saved:'Enregistré',
+ro_livreur:'Livreur',ro_aide:'Aide',ro_chauffeur:'Chauffeur',ro_remorque:'Chauffeur remorque',ro_gardien:'Gardien du dépôt (24h/24)',ro2_gardien:'Gardien (dépôt)',ro_gerant:'Gérant',ro_autre:'Autre',fiche:'Fiche',saved:'Enregistré',
 regNote:'Chaque client a un ID unique. Dans la clôture, choisissez toujours le client dans la liste : une faute de frappe ne crée plus un faux client. Pour corriger un nom, modifiez la fiche : le nom est corrigé partout. Deux fiches pour la même personne ? Fusionnez-les.',
 stNote:'Le suivi est calculé à partir des tournées enregistrées. Avances = dépenses « Avance salaire » dont le détail porte le nom de l’employé.'
 });
@@ -199,7 +199,7 @@ saveBlocked:'تم منع الحفظ — زبناء بدون بطاقة: ',actifL
 soldeCr:'رصيد الكريدي',videsChez:'الفارغ عنده',f9Tot:'الفرق',amTot:'العامر',lastAct:'آخر نشاط',histo:'السجل الكامل',
 crA:'كريدي ممنوح',crR:'كريدي مسترجع',vd_laisse:'فارغة متروكة',vd_recup:'فارغة مسترجعة',vd_pleine:'عامرة بلا فارغة',f9:'الفرق',am:'العامر',
 nbTours:'الجولات',ventesGaz:'مبيعات الغاز',netTot:'الصافي للدفع',verseTot:'المدفوع',manqueTot:'مجموع النقص',excesTot:'مجموع الزيادة',avances:'تسبيقات الأجر',crAcc:'الكريدي الممنوح',crRec:'الكريدي المسترجع',
-ro_livreur:'موزع',ro_aide:'مساعد',ro_chauffeur:'سائق',ro_remorque:'سائق الرموك',ro_gerant:'مسير',ro_autre:'آخر',fiche:'البطاقة',saved:'تم الحفظ',
+ro_livreur:'موزع',ro_aide:'مساعد',ro_chauffeur:'سائق',ro_remorque:'سائق الرموك',ro_gardien:'عساس الديبو (24/24)',ro2_gardien:'عساس (الديبو)',ro_gerant:'مسير',ro_autre:'آخر',fiche:'البطاقة',saved:'تم الحفظ',
 regNote:'لكل زبون معرف فريد. في إغلاق الجولة اختر الزبون دائماً من اللائحة: خطأ في الكتابة لن ينشئ زبوناً وهمياً. لتصحيح اسم عدّل البطاقة فيُصحَّح في كل مكان. بطاقتان لنفس الشخص؟ ادمجهما.',
 stNote:'يُحسب التتبع من الجولات المسجلة. التسبيقات = مصاريف «تسبيق الأجر» التي يحمل تفصيلها اسم المستخدم.'
 });
@@ -302,6 +302,12 @@ Object.assign(I18N.fr,{blRet:'Retenues (rendues, retour aux vides)',tabBL:'Bons 
 Object.assign(I18N.ar,{blRet:'المحتجزة (رجعات للخاوي)',tabBL:'وصولات أفريقيا'});
 Object.assign(I18N.fr,{cc_salaire:'Salaires / avances'});Object.assign(I18N.ar,{cc_salaire:'الأجور / التسبيقات'});
 
+Object.assign(I18N.fr,{rDon:'− Bouteilles complètes données (gaz, non payé)',bkDon:'Donnée gratuite',donGaz:'Gaz offert',donEmb:'Emballage perdu',addBDon:'+ Bouteille complète donnée',donA:'Donnée à',donNote:'Bouteille pleine + emballage donnés sans paiement et sans retour du vide : le gaz n’est pas réclamé au livreur ; l’emballage sort du stock. Coût compté dans les bénéfices.'});
+Object.assign(I18N.ar,{rDon:'− قنينات كاملة معطاة (الغاز، بلا خلاص)',bkDon:'معطاة فابور',donGaz:'الغاز المعطى',donEmb:'الحديد الضايع',addBDon:'+ قنينة كاملة معطاة',donA:'معطاة لـ',donNote:'قنينة عامرة + الحديد معطيين بلا خلاص وبلا ما يرجع الخاوي: الغاز ما كيتطلبش من الموزع؛ الحديد كيخرج من الستوك. الخسارة كتتحسب فـ الأرباح.'});
+
+Object.assign(I18N.fr,{qrScan:'Scannez pour ouvrir dans GazToday',soldeEvol:'Évolution du crédit',dueBy:'À régler avant le',dueLate:'En retard depuis le',dueTxt:'Montant à régler'});
+Object.assign(I18N.ar,{qrScan:'سكاني باش تحلها فـ GazToday',soldeEvol:'تطور الكريدي',dueBy:'خاصو يتخلص قبل',dueLate:'متأخر من',dueTxt:'المبلغ اللي خاصو يتخلص'});
+
 /* ---------- affichage des erreurs ---------- */
 (function(){const show=m=>{try{let d=document.getElementById('gtErr');if(!d){d=document.createElement('div');d.id='gtErr';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#7A1E14;color:#fff;padding:12px 14px;border-radius:12px;font:600 14px/1.4 system-ui;box-shadow:0 6px 20px rgba(0,0,0,.3)';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent='Erreur / خطأ : '+m+'  (toucher pour fermer — envoyez une capture)'}catch(e){}};
  window.addEventListener('error',e=>show((e.message||'')+(e.lineno?' @'+e.lineno:'')));
@@ -340,8 +346,9 @@ function btRow(x){const d=[0,0,0,0];
  if(x.k==='echange'){let vi=0,vo=0,qi=0,qo=0;BS.forEach(t=>{const o=num((x.o||[])[t]),n=num((x.n||[])[t]);d[t]+=n-o;vi+=n*bVal(t);vo+=o*bVal(t);qi+=n;qo+=o});const p=Math.abs(num(x.p));return{k:'echange',d,val:vi-vo,m:p,p,gain:vi-vo+p,net:p,qi,qo}}
  const q=num(x.q),ty=+x.ty||0,val=q*bVal(ty),m=(x.m===''||x.m==null)?val:num(x.m);
  if(x.k==='achat'){d[ty]+=q;return{k:'achat',d,ty,q,val,m,gain:val-m,net:-m}}
- d[ty]-=q;const cr=!!x.cr,av=cr?Math.max(0,Math.min(num(x.av),m)):m;return{k:'vente',d,ty,q,val,m,gain:m-val,net:av,cr,av,reste:m-av,cl:cr?String(x.cl||'').trim():''}}
-const LEG=['bv','ba','br','be'],RLs=c=>RL.filter(l=>!LEG.includes(l[1])||Math.abs(c[l[1]]||0)>0.001);
+ d[ty]-=q;if(x.don){const gv=q*num(tarifs.gaz[ty]);return{k:'vente',don:1,d,ty,q,val,m:0,gv,gain:-val,net:-gv,cr:false,av:0,reste:0,cl:String(x.cl||'').trim(),to:String(x.cl||'').trim()}}
+ const cr=!!x.cr,av=cr?Math.max(0,Math.min(num(x.av),m)):m;return{k:'vente',d,ty,q,val,m,gain:m-val,net:av,cr,av,reste:m-av,cl:cr?String(x.cl||'').trim():''}}
+const LEG=['bv','ba','br','be','don'],RLs=c=>RL.filter(l=>!LEG.includes(l[1])||Math.abs(c[l[1]]||0)>0.001);
 function calc(t){
  const g=t.gaz.map((x,i)=>{const v=num(x.s)-num(x.r);return{v,m:(v-num(x.d))*tarifs.gaz[i]}});
  const gaz=g.reduce((a,x)=>a+x.m,0);
@@ -352,11 +359,11 @@ function calc(t){
  const dep=t.depenses.reduce((a,d)=>a+depVal(d),0);
  const f9=(t.fer9||[]).reduce((a,x)=>a+f9m(x),0),em=(t.etr||[]).reduce((a,x)=>a+num(x.m),0);
  const am=(t.amer||[]).reduce((a,x)=>a+num(x.q)*num(x.pu),0),amG=(t.amer||[]).reduce((a,x)=>a+num(x.q)*(tarifs.gaz[+x.ty]||0),0);
- const B2=(t.bt2||[]).map(btRow),ach=B2.filter(x=>x.k==='achat').reduce((a,x)=>a+x.m,0),esp=B2.filter(x=>x.k==='echange').reduce((a,x)=>a+x.p,0),ven=B2.filter(x=>x.k==='vente').reduce((a,x)=>a+x.net,0);
- const net=gaz-dep+bv-ba-br+be+cr-ca+f9+em+am-amG-ach+esp+ven,verse=num(t.vEsp)+num(t.vPie)+num(t.vChq)+num(t.vVir);
- return{g,gaz,bv,ba,br,be,ca,cr,cv,dep,f9,em,am,amG,ach,esp,ven,B2,net,verse,ecart:verse-net};
+ const B2=(t.bt2||[]).map(btRow),ach=B2.filter(x=>x.k==='achat').reduce((a,x)=>a+x.m,0),esp=B2.filter(x=>x.k==='echange').reduce((a,x)=>a+x.p,0),ven=B2.filter(x=>x.k==='vente'&&!x.don).reduce((a,x)=>a+x.net,0),don=-B2.filter(x=>x.don).reduce((a,x)=>a+x.net,0),donE=B2.filter(x=>x.don).reduce((a,x)=>a+x.val,0);
+ const net=gaz-dep+bv-ba-br+be+cr-ca+f9+em+am-amG-ach+esp+ven-don,verse=num(t.vEsp)+num(t.vPie)+num(t.vChq)+num(t.vVir);
+ return{g,gaz,bv,ba,br,be,ca,cr,cv,dep,f9,em,am,amG,ach,esp,ven,don,donE,B2,net,verse,ecart:verse-net};
 }
-const RL=[['rGaz','gaz'],['rDep','dep'],['rAch','ach'],['rVen','ven'],['rEsp','esp'],['rBV','bv'],['rBA','ba'],['rBR','br'],['rBE','be'],['rCR','cr'],['rCA','ca'],['rF9','f9'],['rEM','em'],['rAM','am'],['rAMG','amG']];
+const RL=[['rGaz','gaz'],['rDep','dep'],['rDon','don'],['rAch','ach'],['rVen','ven'],['rEsp','esp'],['rBV','bv'],['rBA','ba'],['rBR','br'],['rBE','be'],['rCR','cr'],['rCA','ca'],['rF9','f9'],['rEM','em'],['rAM','am'],['rAMG','amG']];
 const opts=(list,sel,lab)=>list.map(x=>`<option value="${esc(x)}"${x===sel?' selected':''}>${esc(lab?lab(x):x)}</option>`).join('');
 
 
@@ -368,7 +375,10 @@ const ck=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').
 const F={per:'tout',jour:'2026-01-11',mois:'2026-01',annee:'2026',liv:'Tous',type:'Tous',cli:''};
 function balances(){const B=new Map();for(const e of ledger){const k=ck(e.client);if(!k)continue;let b=B.get(k);if(!b){b={k,name:e.client,a:0,r:0,last:'',livs:new Set()};B.set(k,b)}if(e.k==='accordé')b.a+=e.m;else b.r+=e.m;if(e.date>b.last)b.last=e.date;if(e.livreur)b.livs.add(e.livreur)}return B}
 function soldeHint(name){const k=ck(name);if(!k)return'';const b=balances().get(k);if(!b)return' · '+tr('nouveau');const sb=b.a-b.r;return sb>0.009?' · '+tr('doit')+' '+fm(sb):' · '+tr('regle')}
-function syncLedger(t){ledger=ledger.filter(x=>x.tid!==t.id);t.credits.forEach((c,i)=>{if(!String(c.cl).trim()&&!num(c.q)&&!num(c.dh))return;ledger.push({id:t.id+'-'+i,tid:t.id,date:t.date,livreur:t.livreur==='—'?'':t.livreur,camion:t.camion,k:c.k,client:String(c.cl).trim()||'—',q:num(c.q),ty:c.ty===undefined||c.ty===''?2:+c.ty,dh:num(c.dh),m:num(c.q)*tarifs.gaz[c.ty===undefined||c.ty===''?2:+c.ty]+num(c.dh),src:'tournee'})});(t.bt2||[]).forEach((x,i)=>{if(x.k!=='vente'||!x.cr)return;const r=btRow(x);if(r.reste<=0.001)return;ledger.push({id:t.id+'-vc'+i,tid:t.id,date:t.date,livreur:t.livreur==='—'?'':t.livreur,camion:t.camion,k:'accordé',client:r.cl||'—',cid:x.cid||'',q:0,ty:r.ty,dh:r.reste,m:r.reste,lib:'Vente '+r.q+' bouteille(s) à crédit',src:'tournee'})});store.set('gt_ledger',ledger);fillClients()}
+function syncLedger(t){ledger=ledger.filter(x=>x.tid!==t.id);t.credits.forEach((c,i)=>{if(!String(c.cl).trim()&&!num(c.q)&&!num(c.dh))return;ledger.push({id:t.id+'-'+i,tid:t.id,date:t.date,livreur:t.livreur==='—'?'':t.livreur,camion:t.camion,k:c.k,client:String(c.cl).trim()||'—',q:num(c.q),ty:c.ty===undefined||c.ty===''?2:+c.ty,dh:num(c.dh),m:num(c.q)*tarifs.gaz[c.ty===undefined||c.ty===''?2:+c.ty]+num(c.dh),...(c.k==='recouvré'&&c.other&&c.pour?{pour:String(c.pour)}:{}),src:'tournee'})});(t.bt2||[]).forEach((x,i)=>{if(x.k!=='vente'||!x.cr)return;const r=btRow(x);if(r.reste<=0.001)return;ledger.push({id:t.id+'-vc'+i,tid:t.id,date:t.date,livreur:t.livreur==='—'?'':t.livreur,camion:t.camion,k:'accordé',client:r.cl||'—',cid:x.cid||'',q:0,ty:r.ty,dh:r.reste,m:r.reste,lib:'Vente '+r.q+' bouteille(s) à crédit',src:'tournee'})});store.set('gt_ledger',ledger);fillClients()}
+function addCredit(e){const ty=e.ty===undefined||e.ty===''?2:+e.ty,q=num(e.q),dh=num(e.dh);if(!q&&!dh)return null;
+ const x={id:'k'+Date.now()+Math.random().toString(36).slice(2,5),date:e.date||todayISO(),livreur:String(e.livreur||''),camion:'',k:'accordé',client:String(e.client||'').trim()||'—',cid:e.cid||'',q,ty,dh,m:q*num(tarifs.gaz[ty])+dh,lib:String(e.lib||''),src:e.src||'manuel'};
+ ledger.push(x);store.set('gt_ledger',ledger);fillClients();refresh();return x}
 function inPer(d){return F.per==='jour'?d===F.jour:F.per==='mois'?d.startsWith(F.mois):F.per==='annee'?d.startsWith(F.annee):true}
 const perLabel=()=>F.per==='jour'?dfr(F.jour):F.per==='mois'?new Date(F.mois+'-01T12:00').toLocaleDateString(LANG==='ar'?'ar-MA':'fr-FR',{month:'long',year:'numeric'}):F.per==='annee'?tr('anneeL')+' '+F.annee:tr('toutePer');
 function filtered(){const q=ck(F.cli);return ledger.filter(e=>inPer(e.date)&&(F.liv==='Tous'||e.livreur===F.liv)&&(F.type==='Tous'||e.k===F.type)&&(!q||ck(e.client).includes(q))).sort((a,b)=>b.date.localeCompare(a.date))}
@@ -450,8 +460,11 @@ function addEtrOp(o){const op='op'+Date.now(),d=o.date||todayISO(),base={part:o.
 const eOpsVi=()=>{const v=[0,0,0,0,0];etr.forEach(e=>{if(e.k==='entree'&&e.src!=='excel')v[ETY[e.sz]]+=e.q});return v};
 function eStock(P){
  const S=new Map(),g=(br,sz)=>{const k=br+'|'+sz;let o=S.get(k);if(!o){o={br,sz,rec:0,don:0,inv:0,stock:0,recP:0,donP:0};S.set(k,o)}return o};
- etr.forEach(e=>{if(!['collecte','sortie','inventaire'].includes(e.k))return;const o=g(e.br,e.sz),inp=!P||inP(e.date,P);
-  if(e.k==='collecte'){o.rec+=e.q;if(inp)o.recP+=e.q}else if(e.k==='sortie'){o.don+=e.q;if(inp)o.donP+=e.q}else o.inv+=e.q});
+ /* même règle que le stock : on part du dernier inventaire compté (marque + taille), puis mouvements datés à partir de ce jour */
+ const AN=new Map();etr.filter(e=>e.k==='inventaire'&&e.br>0).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.id).localeCompare(String(b.id))).forEach(e=>AN.set(e.br+'|'+e.sz,{d:e.date,c:num(e.compte!=null?e.compte:e.q)}));
+ etr.forEach(e=>{if(!['collecte','sortie','inventaire'].includes(e.k)||!(e.br>0))return;const o=g(e.br,e.sz),inp=!P||inP(e.date,P),a=AN.get(e.br+'|'+e.sz),ok=!a||String(e.date)>=a.d;
+  if(e.k==='collecte'){if(ok)o.rec+=e.q;if(inp)o.recP+=e.q}else if(e.k==='sortie'){if(ok)o.don+=e.q;if(inp)o.donP+=e.q}});
+ AN.forEach((a,k)=>{const[br,sz]=k.split('|').map(Number);g(br,sz).inv=a.c});
  S.forEach(o=>o.stock=o.rec+o.inv-o.don);
  return [...S.values()].sort((a,b)=>a.br-b.br||a.sz-b.sz)}
 const stockOf=(br,sz)=>{const o=eStock().find(x=>x.br===br&&x.sz===sz);return o?o.stock:0};
@@ -478,7 +491,7 @@ let bts=store.get('gt_bt',[]);
 const BF={per:'tout',jour:new Date().toISOString().slice(0,10),mois:new Date().toISOString().slice(0,7),annee:String(new Date().getFullYear()),liv:'Tous',k:'Tous'};
 const BKL={achat:'bkA',vente:'bkV',echange:'bkE',inventaire:'bkI'};
 function syncBt(t){bts=bts.filter(x=>x.tid!==t.id);(t.bt2||[]).forEach((x,i)=>{const r=btRow(x);if(!r.d.some(v=>v))return;
- bts.push({id:t.id+'-b'+i,tid:t.id,date:t.date,livreur:t.livreur==='—'?'':t.livreur,camion:t.camion,k:r.k,ty:r.ty,q:r.q,o:x.k==='echange'?BS.reduce((a,s)=>(a[s]=num((x.o||[])[s]),a),[0,0,0,0]):null,n:x.k==='echange'?BS.reduce((a,s)=>(a[s]=num((x.n||[])[s]),a),[0,0,0,0]):null,d:r.d,val:r.val,m:r.m,p:r.p||0,gain:r.gain,net:r.net,...(r.cr?{cr:1,cl:r.cl,cid:x.cid||'',av:r.av,reste:r.reste}:{}),src:'tournee'})});store.set('gt_bt',bts)}
+ bts.push({id:t.id+'-b'+i,tid:t.id,date:t.date,livreur:t.livreur==='—'?'':t.livreur,camion:t.camion,k:r.k,ty:r.ty,q:r.q,o:x.k==='echange'?BS.reduce((a,s)=>(a[s]=num((x.o||[])[s]),a),[0,0,0,0]):null,n:x.k==='echange'?BS.reduce((a,s)=>(a[s]=num((x.n||[])[s]),a),[0,0,0,0]):null,d:r.d,val:r.val,m:r.m,p:r.p||0,gain:r.gain,net:r.net,...(r.cr?{cr:1,cl:r.cl,cid:x.cid||'',av:r.av,reste:r.reste}:{}),...(r.don?{don:1,cl:r.cl,cid:x.cid||''}:{}),src:'tournee'})});store.set('gt_bt',bts)}
 function btFiltered(P){P=P||BF;return bts.filter(e=>e.k!=='inventaire'&&inP(e.date,P)&&(!P.liv||P.liv==='Tous'||e.livreur===P.liv)&&(!P.k||P.k==='Tous'||e.k===P.k)).sort((a,b)=>b.date.localeCompare(a.date))}
 const btDetail=(e,l)=>e.k==='echange'?`${tr('donne',l)} ${BS.filter(s=>e.o[s]).map(s=>e.o[s]+' × '+typL(TYPES[s],l)).join(' + ')||'0'} → ${tr('recu',l)} ${BS.filter(s=>e.n[s]).map(s=>e.n[s]+' × '+typL(TYPES[s],l)).join(' + ')||'0'}${num(e.p)?' · '+tr('suppE',l)+' +'+fm(num(e.p)):''}`:e.k==='inventaire'?BS.map(s=>typL(TYPES[s],l)+' '+(e.compte?e.compte[s]:'')).join(' · '):`${e.q} × ${typL(TYPES[e.ty],l)}`;
 function btByLiv(rows){const M=new Map();rows.forEach(e=>{const k=e.livreur||'—';const o=M.get(k)||{k,n:0,ach:0,ven:0,venV:0,ech:0,gain:0};o.n++;if(e.k==='achat')o.ach+=e.m;else if(e.k==='vente'){o.ven+=e.m;o.venV+=e.val}else if(e.k==='echange')o.ech+=e.gain;o.gain+=e.gain;M.set(k,o)});return [...M.values()].sort((a,b)=>a.gain-b.gain)}
@@ -541,7 +554,7 @@ function cliHistory(c){const H=[];
  return H.sort((x,y)=>(y.date||'').localeCompare(x.date||''))}
 
 /* ---------- personnel ---------- */
-const ROLES=['livreur','remorque','aide','chauffeur','gerant','autre'];
+const ROLES=['livreur','remorque','gardien','aide','chauffeur','gerant','autre'];
 const stById=id=>id?staff.find(s=>s.id===id):null;
 function stResolve(txt){const s=String(txt||'').trim();if(!s||s==='—')return null;const u=s.toUpperCase(),k=ck(s);return staff.find(x=>x.id===u)||staff.find(x=>ck(x.nom)===k)||staff.find(x=>(x.alias||[]).some(a=>ck(a)===k))||null}
 const stByCamion=cam=>cam?staff.find(s=>s.actif!==false&&s.camion===cam):null;
@@ -620,21 +633,34 @@ const z5=()=>[0,0,0,0,0];
 function tourStock(t){const pl=z5(),vi=z5(),df=z5();
  (t.gaz||[]).forEach((x,i)=>{const v=num(x.s)-num(x.r),d=num(x.d);pl[i]-=v;df[i]+=d;vi[i]+=v-d});
  (t.amer||[]).forEach(x=>{const ty=+x.ty;if(ty>=0&&ty<5)vi[ty]-=num(x.q)});
+ /* bouteilles données en dépense (jondarm, jame3…) : le gaz est offert mais l'emballage vide revient → pas de retrait des vides */
  (t.vides||[]).forEach(x=>{const ty=+x.ty,q=num(x.q);if(!(ty>=0&&ty<5))return;if(x.k==='recup')vi[ty]+=q;else vi[ty]-=q});
  (t.etr||[]).forEach(x=>{const ty=ETY[+x.sz];if(ty!==undefined)vi[ty]-=num(x.q)});
  return{pl,vi,df}}
+/* Inventaire = photo du stock à une date. Pour chaque état (pleines/vides/défectueuses) et chaque taille, on part du DERNIER
+   inventaire compté, puis on ajoute seulement les mouvements datés APRÈS lui (ou le même jour si le comptage est « début de journée »).
+   Une clôture saisie en retard avec une date antérieure à l'inventaire ne change donc plus le stock. */
+function invAnchors(){const A={pl:[null,null,null,null,null],vi:[null,null,null,null,null],df:[null,null,null,null,null]};
+ stk.filter(e=>e.k==='inv').slice().sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id))).forEach(e=>{
+  (e.counts||[]).forEach((c,i)=>{if(c===''||c==null||!A[e.st])return;A[e.st][i]={d:e.date,m:e.m||'debut',c:num(c),id:e.id}})});return A}
+const afterInv=(a,d)=>!a||!d?!a:(d>a.d||(d===a.d&&a.m!=='fin'));
 function stockAll(){
- const F={pl:{inv:z5(),rem:z5(),tour:z5(),dep:z5()},vi:{inv:z5(),tour:z5(),rem:z5(),bt:z5(),dep:z5(),etr:eOpsVi()},df:{inv:z5(),tour:z5(),rem:z5()}},route=z5(),cli=z5();
- journal.forEach(t=>{const s=tourStock(t);SS.forEach(k=>s[k].forEach((v,i)=>F[k].tour[i]+=v))});
- deps.forEach(e=>{const x=depEffect(e);x.pl.forEach((v,i)=>F.pl.dep[i]+=v);x.vi.forEach((v,i)=>F.vi.dep[i]+=v)});
- bts.forEach(e=>{if(e.k==='inventaire')return;const L=e.src==='tournee'?F.vi.tour:F.vi.bt;(e.d||[]).forEach((v,i)=>{if(i<5)L[i]+=v})});/* ventes / échanges faits par le camion : déjà dans les vides qu'il rapporte */
- stk.forEach(e=>{if(e.k==='inv')e.delta.forEach((v,i)=>F[e.st].inv[i]+=v);
-  else if(e.k==='rem'){e.envVi.forEach((v,i)=>F.vi.rem[i]-=v);e.envDf.forEach((v,i)=>F.df.rem[i]-=v);
-   if(e.status==='recu'){e.recPl.forEach((v,i)=>F.pl.rem[i]+=v);(e.retVi||[]).forEach((v,i)=>F.vi.rem[i]+=num(v))}else T5.forEach(i=>route[i]+=e.envVi[i]+e.envDf[i])}});
+ const F={pl:{inv:z5(),rem:z5(),tour:z5(),dep:z5()},vi:{inv:z5(),tour:z5(),rem:z5(),bt:z5(),dep:z5(),etr:z5()},df:{inv:z5(),tour:z5(),rem:z5()}},route=z5(),cli=z5();
+ const A=invAnchors(),add=(st,line,i,v,d)=>{if(v&&i>=0&&i<5&&afterInv(A[st][i],d))F[st][line][i]+=v};
+ SS.forEach(st=>A[st].forEach((a,i)=>{if(a)F[st].inv[i]=a.c}));
+ journal.forEach(t=>{const s=tourStock(t);SS.forEach(k=>s[k].forEach((v,i)=>add(k,'tour',i,v,t.date)))});
+ deps.forEach(e=>{const x=depEffect(e);x.pl.forEach((v,i)=>add('pl','dep',i,v,e.date));x.vi.forEach((v,i)=>add('vi','dep',i,v,e.date))});
+ bts.forEach(e=>{if(e.k==='inventaire')return;const L=e.src==='tournee'?'tour':'bt';(e.d||[]).forEach((v,i)=>add('vi',L,i,v,e.date))});/* ventes / échanges faits par le camion : déjà dans les vides qu'il rapporte */
+ etr.forEach(e=>{if(e.k==='entree'&&e.src!=='excel')add('vi','etr',ETY[e.sz],num(e.q),e.date)});
+ stk.forEach(e=>{if(e.k!=='rem')return;
+  e.envVi.forEach((v,i)=>add('vi','rem',i,-v,e.dateDep));e.envDf.forEach((v,i)=>add('df','rem',i,-v,e.dateDep));
+  if(e.status==='recu'){e.recPl.forEach((v,i)=>add('pl','rem',i,v,e.dateRet||e.dateDep));(e.retVi||[]).forEach((v,i)=>add('vi','rem',i,num(v),e.dateRet||e.dateDep))}else T5.forEach(i=>route[i]+=e.envVi[i]+e.envDf[i])});
  vBal().forEach(b=>b.t.forEach((v,i)=>{if(v>0)cli[i]+=v}));
  const sum=o=>T5.map(i=>Object.values(o).reduce((a,arr)=>a+arr[i],0));
- const R={F,route,cli,pl:sum(F.pl),vi:sum(F.vi),df:sum(F.df)};
+ const R={F,route,cli,pl:sum(F.pl),vi:sum(F.vi),df:sum(F.df),A};
  R.tot=T5.map(i=>R.pl[i]+R.vi[i]+R.df[i]+route[i]+cli[i]);return R}
+function addInv(date,m,st,counts,src){if(!SS.includes(st))return null;const c=(counts||[]).map(v=>v===''||v==null?'':Math.round(num(v)));while(c.length<5)c.push('');if(c.every(v=>v===''))return null;const R=stockAll();
+ const x={id:'s'+Date.now()+st,k:'inv',date:date||todayISO(),m:m==='fin'?'fin':'debut',st,counts:c,delta:T5.map(i=>c[i]===''?0:c[i]-R[st][i]),src:src||'manuel'};stk.push(x);store.set('gt_stk',stk);refresh();return x}
 const remTrips=()=>stk.filter(e=>e.k==='rem').sort((a,b)=>(a.status===b.status?0:a.status==='route'?-1:1)||b.dateDep.localeCompare(a.dateDep));
 
 /* ---------- Charges : dépenses payées par la caisse du dépôt (mécanique, pièces, carburant, primes de voyage remorque…) ---------- */
@@ -686,11 +712,78 @@ function fourAcc(fid){const F=ffacs.filter(f=>f.fid===fid).sort((a,b)=>a.date.lo
  return{facs:F.map(f=>({...f,paye:paid[f.id],reste:Math.round((f.ttc-paid[f.id])*100)/100,st:st(f)})).reverse(),pays:Pz.slice().reverse(),tot,pay,solde:Math.round((tot-pay)*100)/100,avance:free,last}}
 const getFours=()=>fours,getFfacs=()=>ffacs,getFpays=()=>fpays;
 
+// QR code (mode octets, correction M, versions 1 à 10) — d'après l'algorithme de référence (ISO 18004).
+// qrSvg(texte, taille) → <svg> prêt à mettre dans une feuille imprimée.
+const QR_ECC_M={cw:[0,10,16,26,18,24,16,18,22,22,26],nb:[0,1,1,1,2,2,4,4,4,5,5]};
+const QR_ALIGN=[[],[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+function qrRawModules(v){let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r}
+function qrDataCw(v){return Math.floor(qrRawModules(v)/8)-QR_ECC_M.cw[v]*QR_ECC_M.nb[v]}
+function qrRsDiv(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=qrMul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=qrMul(root,2)}return r}
+function qrMul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255}
+function qrRsRem(data,div){const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=qrMul(c,f)})}return r}
+function qrEncode(text){
+ const bytes=[...new TextEncoder().encode(text)];
+ let v=1;for(;v<=10;v++){if(4+8+(v>=10?8:0)+bytes.length*8<=qrDataCw(v)*8)break}if(v>10)throw new Error('QR trop long');
+ const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+ put(4,4);put(bytes.length,v>=10?16:8);bytes.forEach(b=>put(b,8));
+ const cap=qrDataCw(v)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+ for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));
+ // blocs + correction d'erreurs, puis entrelacement
+ const nb=QR_ECC_M.nb[v],ecl=QR_ECC_M.cw[v],raw=Math.floor(qrRawModules(v)/8),nShort=nb-raw%nb,shortLen=Math.floor(raw/nb);
+ const div=qrRsDiv(ecl),blocks=[];
+ for(let i=0,k=0;i<nb;i++){const dat=data.slice(k,k+shortLen-ecl+(i<nShort?0:1));k+=dat.length;const ecc=qrRsRem(dat,div);if(i<nShort)dat.push(0);blocks.push(dat.concat(ecc))}
+ const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==shortLen-ecl||j>=nShort)cw.push(b[i])});
+ // matrice
+ const size=v*4+17,M=[...Array(size)].map(()=>new Array(size).fill(false)),F=[...Array(size)].map(()=>new Array(size).fill(false));
+ const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)set(xx,yy,d!==2&&d!==4)}};
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ const al=QR_ALIGN[v];al.forEach((ax,i)=>al.forEach((ay,j)=>{if((i===0&&j===0)||(i===0&&j===al.length-1)||(i===al.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+ const fmt=(mask)=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;
+  for(let i=0;i<=5;i++)set(8,i,((b>>>i)&1)!==0);set(8,7,((b>>>6)&1)!==0);set(8,8,((b>>>7)&1)!==0);set(7,8,((b>>>8)&1)!==0);
+  for(let i=9;i<15;i++)set(14-i,8,((b>>>i)&1)!==0);for(let i=0;i<8;i++)set(size-1-i,8,((b>>>i)&1)!==0);for(let i=8;i<15;i++)set(8,size-15+i,((b>>>i)&1)!==0);set(8,size-8,true)};
+ fmt(0);
+ if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(v<<12)|r;for(let i=0;i<18;i++){const bt=((b>>>i)&1)!==0,a=size-11+i%3,c=Math.floor(i/3);set(a,c,bt);set(c,a,bt)}}
+ // données en zigzag
+ let i=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;if(!F[y][x]&&i<cw.length*8){M[y][x]=((cw[i>>>3]>>>(7-(i&7)))&1)!==0;i++}}}
+ // masque : on garde celui qui pénalise le moins
+ const maskFn=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+ const apply=(m)=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&maskFn[m](x,y))M[y][x]=!M[y][x]};
+ const penalty=()=>{let p=0;const line=(get)=>{for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){if(get(a,b)===get(a,b-1)){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}};line((a,b)=>M[a][b]);line((a,b)=>M[b][a]);
+  for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+  let dark=0;M.forEach(r=>r.forEach(c=>{if(c)dark++}));p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+ let best=0,bp=Infinity;for(let m=0;m<8;m++){apply(m);fmt(m);const p=penalty();if(p<bp){bp=p;best=m}apply(m)}
+ apply(best);fmt(best);
+ return M;
+}
+function qrSvg(text,px){const M=qrEncode(text),n=M.length,q=4;let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+q} ${y+q}h1v1h-1z`}));
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*q} ${n+2*q}" width="${px||80}" height="${px||80}" shape-rendering="crispEdges" style="display:block"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#0B1220"/></svg>`}
+
 /* ---------- Bon de tournée ---------- */
 const COMPANY='GazToday · 23 Bloc 3 Biranzarane, Sefrou · IF 15235040 · TP 15314585 · ICE 001668913000020';
 const dlP=Promise.resolve(LOCAL_DOWNLOADS);
 let bonT=null;const jsL={};
 const bonNo=t=>'BT-'+t.date.replace(/-/g,'')+'-'+String(t.camion).split('-')[0];
+/* QR code imprimé : on le scanne avec le téléphone pour ouvrir le même document dans GazToday */
+const qrBase=()=>{try{return location.origin&&/^https?:/.test(location.origin)?location.origin:'https://gaztoday.com'}catch(e){return 'https://gaztoday.com'}};
+function qrBox(path,l){try{return `<div class="pqr">${qrSvg(qrBase()+'/#v='+path,58)}<span>${tr('qrScan',l)}</span></div>`}catch(e){return ''}}
+/* courbe du solde d'un client (crédits accordés − recouvrés, jour après jour) */
+function soldeChart(evs,l){
+ if(evs.length<2)return '';
+ const pts=[];let s=0;evs.forEach(e=>{s+=e.k==='accordé'?e.m:-e.m;pts.push([e.date,Math.round(s*100)/100])});
+ const W=700,H=130,P=34,mx=Math.max(1,...pts.map(p=>p[1])),mn=Math.min(0,...pts.map(p=>p[1]));
+ const t0=new Date(pts[0][0]).getTime(),t1=Math.max(t0+864e5,new Date(pts[pts.length-1][0]).getTime());
+ const X=d=>P+(new Date(d).getTime()-t0)/(t1-t0)*(W-2*P),Y=v=>H-22-(v-mn)/(mx-mn||1)*(H-40);
+ let d='';pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);d+=(i?`H${x.toFixed(1)}V${y.toFixed(1)}`:`M${x.toFixed(1)} ${y.toFixed(1)}`)});
+ const last=pts[pts.length-1];
+ return `<div><h4><i style="background:#2BA8E0"></i>${tr('soldeEvol',l)}</h4><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;background:#F7FAFC;border-radius:6px">
+<line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="#C9D3DD" stroke-width="1"/>
+<path d="${d}V${Y(0)}H${X(pts[0][0])}Z" fill="rgba(230,59,46,.10)"/><path d="${d}" fill="none" stroke="#E63B2E" stroke-width="2.2"/>
+<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="4" fill="#E63B2E"/><text x="${Math.min(W-P,X(last[0]))}" y="${Math.max(12,Y(last[1])-8)}" text-anchor="end" font-size="11" font-weight="700" fill="#9E2414">${fm(last[1])} DH</text>
+<text x="${P}" y="${H-6}" font-size="10" fill="#5E616A">${dfr(pts[0][0])}</text><text x="${W-P}" y="${H-6}" font-size="10" fill="#5E616A" text-anchor="end">${dfr(pts[pts.length-1][0])}</text></svg></div>`;
+}
 function bonHTML(t,l){
  const c=calc(t),T=k=>tr(k,l),sum=f=>t.gaz.reduce((a,x)=>a+num(x[f]),0);
  const tb=(cols,rows,foot)=>`<table><thead><tr>${cols.map(x=>`<th style="text-align:${x[1]?'end':'start'}">${x[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td style="text-align:${cols[i][1]?'end':'start'}">${v}</td>`).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map((v,i)=>`<td style="text-align:${cols[i][1]?'end':'start'}">${v}</td>`).join('')}</tr></tfoot>`:''}</table>`;
@@ -700,7 +793,7 @@ function bonHTML(t,l){
  const dR=t.depenses.length?t.depenses.map(x=>[esc(catL(x.cat,l)),esc(x.lib||''),num(x.q)?N(num(x.q)+' × '+typL(TYPES[+x.ty||0],l)+' = '+fm(depBVal(x))):'',N(fm(depVal(x)))]):[[T('noDpP'),'','','']];
  const info=[[T('date'),dfr(t.date)],[T('camion'),t.camion],[T('livreur'),t.livreur==='—'?T('noLiv2'):t.livreur],[T('voyages'),num(t.voyages)],[T('doublages'),num(t.doublages)]];
  const ok=Math.abs(c.ecart)<0.01,now=new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
- return `<div class="paper" lang="${l}" dir="${l==='ar'?'rtl':'ltr'}" style="font-family:${l==='ar'?"'IBM Plex Sans Arabic','Plus Jakarta Sans'":"'Plus Jakarta Sans','IBM Plex Sans Arabic'"},sans-serif"><div class="ph"><img src="logo.webp" alt="GazToday"><div style="text-align:end"><div style="font-size:17px;font-weight:800">${T('bonTitle')}</div><div style="color:#5E616A;font-size:9px">${N('N° '+esc(bonNo(t)))}</div></div></div>
+ return `<div class="paper" lang="${l}" dir="${l==='ar'?'rtl':'ltr'}" style="font-family:${l==='ar'?"'IBM Plex Sans Arabic','Plus Jakarta Sans'":"'Plus Jakarta Sans','IBM Plex Sans Arabic'"},sans-serif"><div class="ph"><img src="logo.webp" alt="GazToday"><div style="text-align:end"><div style="font-size:17px;font-weight:800">${T('bonTitle')}</div><div style="color:#5E616A;font-size:9px">${N('N° '+esc(bonNo(t)))}</div></div>${qrBox('t:'+t.id,l)}</div>
 <div class="bar"><i style="background:#2BA8E0"></i><i style="background:#F7931E"></i><i style="background:#E63B2E"></i></div>
 <div style="color:#5E616A;font-size:8.5px" dir="ltr">${COMPANY}</div>
 <div class="info">${info.map(x=>`<div><span>${x[0]}</span><b>${N(esc(x[1]))}</b></div>`).join('')}</div>
@@ -796,12 +889,19 @@ function crHTML(l){
  const mL=new Date(CP.mois+'-01T12:00').toLocaleDateString(l==='ar'?'ar-MA':'fr-FR',{month:'long',year:'numeric'});
  const scopeTxt=CP.scope==='livreur'?`${T('scLiv')} : <b>${esc(CP.liv)}</b>`:CP.scope==='client'?`${T('scCli')} : <b>${esc(B.get(ckc).name)}</b>`:`${T('scMois')} : <b>${esc(mL)}</b>`;
  const statTxt=T(CP.stat==='open'?'stOpen':CP.stat==='paid'?'stPaid':'stAll');
- let extra='';
+ let extra='',qrCli='';
  if(CP.scope==='client'){const b=B.get(ckc),pays=ledger.filter(e=>e.k==='recouvré'&&ck(e.client)===ckc).sort((a,b)=>a.date.localeCompare(b.date));
-  extra=`<div><h4><i style="background:#17803F"></i>${T('paiements')}</h4><table><thead><tr><th style="text-align:start">${T('date')}</th><th style="text-align:start">${T('livreur')}</th><th style="text-align:start">${T('camion')}</th><th style="text-align:end">${T('montant')}</th></tr></thead><tbody>${pays.length?pays.map(e=>`<tr><td>${N(dfr(e.date))}</td><td>${esc(e.livreur||'—')}</td><td>${esc(e.camion||'—')}</td><td style="text-align:end">${N(fm(e.m))}</td></tr>`).join(''):`<tr><td colspan="4">—</td></tr>`}</tbody></table></div>
-<div style="display:flex;justify-content:space-between;background:#1B1D22;color:#fff;border-radius:6px;padding:8px 10px;font-weight:800"><span>${T('soldeAct')}</span><span>${N(fm(b.a-b.r)+' DH')}</span></div>`}
+  const cl=(typeof clients!=='undefined'?clients:[]).find(x=>ck(x.nom)===ckc||(x.alias||[]).some(a=>ck(a)===ckc));
+  const evs=ledger.filter(e=>ck(e.client)===ckc).sort((a,b)=>a.date.localeCompare(b.date)||(a.k==='accordé'?-1:1));
+  const unpaid=ledger.filter(e=>e.k==='accordé'&&ck(e.client)===ckc&&A[e.id]&&A[e.id].reste>0.009).sort((a,b)=>a.date.localeCompare(b.date));
+  const due=unpaid.length?new Date(new Date(unpaid[0].date+'T12:00').getTime()+30*864e5).toISOString().slice(0,10):'';
+  const reste=b.a-b.r;
+  extra=soldeChart(evs,l)+`<div><h4><i style="background:#17803F"></i>${T('paiements')}</h4><table><thead><tr><th style="text-align:start">${T('date')}</th><th style="text-align:start">${T('livreur')}</th><th style="text-align:start">${T('camion')}</th><th style="text-align:end">${T('montant')}</th></tr></thead><tbody>${pays.length?pays.map(e=>`<tr><td>${N(dfr(e.date))}</td><td>${esc(e.livreur||'—')}</td><td>${esc(e.camion||'—')}</td><td style="text-align:end">${N(fm(e.m))}</td></tr>`).join(''):`<tr><td colspan="4">—</td></tr>`}</tbody></table></div>
+<div style="display:flex;justify-content:space-between;background:#1B1D22;color:#fff;border-radius:6px;padding:8px 10px;font-weight:800"><span>${T('soldeAct')}</span><span>${N(fm(reste)+' DH')}</span></div>
+${reste>0.009&&due?`<div class="due ${due<new Date().toISOString().slice(0,10)?'late':''}"><b>${T(due<new Date().toISOString().slice(0,10)?'dueLate':'dueBy')} ${N(dfr(due))}</b><span>${T('dueTxt')} : <b>${N(fm(reste)+' DH')}</b></span></div>`:''}`;
+  qrCli=cl?qrBox('c:'+cl.id,l):''}
  const now=new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
- return `<div class="paper" lang="${l}" dir="${l==='ar'?'rtl':'ltr'}" style="font-family:${l==='ar'?"'IBM Plex Sans Arabic','Plus Jakarta Sans'":"'Plus Jakarta Sans','IBM Plex Sans Arabic'"},sans-serif"><div class="ph"><img src="logo.webp" alt="GazToday"><div style="text-align:end"><div style="font-size:17px;font-weight:800">${T('repTitle')}</div><div style="color:#5E616A;font-size:9.5px">${T('printed')} ${N(now)}</div></div></div>
+ return `<div class="paper" lang="${l}" dir="${l==='ar'?'rtl':'ltr'}" style="font-family:${l==='ar'?"'IBM Plex Sans Arabic','Plus Jakarta Sans'":"'Plus Jakarta Sans','IBM Plex Sans Arabic'"},sans-serif"><div class="ph"><img src="logo.webp" alt="GazToday"><div style="text-align:end"><div style="font-size:17px;font-weight:800">${T('repTitle')}</div><div style="color:#5E616A;font-size:9.5px">${T('printed')} ${N(now)}</div></div>${qrCli}</div>
 <div class="bar"><i style="background:#2BA8E0"></i><i style="background:#F7931E"></i><i style="background:#E63B2E"></i></div>
 <div style="color:#5E616A;font-size:8.5px" dir="ltr">${COMPANY}</div>
 <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px"><span>${scopeTxt}</span><span style="background:#FDE7E5;color:#9E2414;font-weight:700;padding:2px 8px;border-radius:4px">${statTxt}</span></div>
@@ -1158,7 +1258,7 @@ const skRow=(pre,vals,ph)=>`<div class="skg">${T5.map(i=>`<label class="f"><span
 const skVals=pre=>T5.map(i=>{const e=$(pre+i);return e&&e.value!==''?Math.round(num(e.value)):''});
 function openSk(mode,id){SK={mode,id};const R=stockAll(),today=new Date().toISOString().slice(0,10);$('skMsg').hidden=true;
  if(mode==='inv'){$('skT').textContent=tr('stInvT');
-  $('skBody').innerHTML=`<div class="fbar"><label class="f"><span>${tr('date')}</span><input type="date" id="skDate" value="${today}"></label><label class="f"><span>${tr('stState')}</span><select id="skSt">${SS.map(k=>`<option value="${k}">${tr(SSL[k])}</option>`).join('')}</select></label></div>${skRow('skc',null,R.pl)}`;}
+  $('skBody').innerHTML=`<div class="fbar"><label class="f"><span>${tr('date')}</span><input type="date" id="skDate" value="${today}"></label><label class="f"><span>${tr('stState')}</span><select id="skSt">${SS.map(k=>`<option value="${k}">${tr(SSL[k])}</option>`).join('')}</select></label><label class="f" style="flex:2 1 240px"><span>${tr('stMoment')}</span><select id="skM"><option value="debut">${tr('stDebut')}</option><option value="fin">${tr('stFin')}</option></select></label></div><div class="note" style="margin:6px 0 0">${tr('stInvNote')}</div>${skRow('skc',null,R.pl)}`;}
  else if(mode==='dep'){$('skT').textContent=tr('remDep').replace('+ ','');
   $('skBody').innerHTML=`<div class="fbar"><label class="f"><span>${tr('dateDep')}</span><input type="date" id="skDate" value="${today}"></label><label class="f" style="flex:2 1 220px"><span>${tr('remName')}</span><input id="skName" autocomplete="off" list="remList"><datalist id="remList">${remNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label></div><div class="fbar" style="margin-top:8px"><label class="f" style="flex:2 1 220px"><span>${tr('chauffeurL')}</span><select id="skCh"><option value="">—</option>${staff.filter(s=>s.actif!==false).map(s=>`<option value="${s.id}">${s.id} · ${esc(s.nom)}</option>`).join('')}</select></label><label class="f"><span>${tr('primeRem')}</span><input type="number" min="0" step="1" id="skPrime" value="${primeRemDef()}"></label></div><div class="note" style="margin:10px 0 0;font-weight:700">${tr('envVi')}</div>${skRow('skv',null,R.vi)}<div class="note" style="margin:0;font-weight:700">${tr('envDf')}</div>${skRow('skd',null,R.df)}<p class="note" style="margin:0">${tr('remNote')}</p>`;}
  else{const e=stk.find(x=>x.id===id);if(!e)return;$('skT').textContent=tr('remVal')+' — '+(e.rem||'')+' ('+dfr(e.dateDep)+')';
@@ -1172,7 +1272,7 @@ function skInfo(){const R=stockAll();let t='';
  $('skInfo').textContent=t}
 function saveSk(){const d=$('skDate').value,msg=x=>{$('skMsg').hidden=false;$('skMsg').textContent=x};if(!d){msg(tr('qReq'));return}
  if(SK.mode==='inv'){const k=$('skSt').value,c=skVals('skc');if(c.every(v=>v===''))return msg(tr('qReq'));const R=stockAll();
-  stk.push({id:'s'+Date.now(),k:'inv',date:d,st:k,counts:c,delta:T5.map(i=>c[i]===''?0:c[i]-R[k][i])});store.set('gt_stk',stk);toast(tr('mvSaved'))}
+  stk.push({id:'s'+Date.now(),k:'inv',date:d,m:($('skM')&&$('skM').value)||'debut',st:k,counts:c,delta:T5.map(i=>c[i]===''?0:c[i]-R[k][i])});store.set('gt_stk',stk);toast(tr('mvSaved'))}
  else if(SK.mode==='dep'){const v=skVals('skv').map(x=>x===''?0:x),f=skVals('skd').map(x=>x===''?0:x);if(!v.some(x=>x)&&!f.some(x=>x))return msg(tr('qReq'));
   const rid='s'+Date.now(),ch=stById($('skCh').value),pr=num($('skPrime').value);
   stk.push({id:rid,k:'rem',dateDep:d,rem:$('skName').value.trim(),sid:ch?ch.id:'',chauffeur:ch?ch.nom:'',prime:pr,envVi:v,envDf:f,status:'route',recPl:z5(),dateRet:'',bl:''});store.set('gt_stk',stk);
@@ -1238,4 +1338,4 @@ function deleteTour(id){journal=journal.filter(t=>t.id!==id);store.set('gt_journ
 const getClients=()=>clients,getStaff=()=>staff,getJournal=()=>journal,getLedger=()=>ledger,getVides=()=>vides,getPartners=()=>partners,getEtr=()=>etr,getFer9=()=>fer9s,getAmers=()=>amers,getBts=()=>bts,getStk=()=>stk;
 LANG=store.get('gt_lang','fr')==='ar'?'ar':'fr';
 
-export {I18N,LANG,tr,catL,TYPES,typL,CAMIONS,LIVREURS,CATS,DEF_TARIFS,$,esc,fm,num,dfr,N,store,tarifs,payLab,DEN,bilTot,depBVal,depVal,blank,example,journal,cur,f9m,BS,bVal,btRow,LEG,RLs,calc,RL,opts,SEED,ledger,ck,F,balances,soldeHint,syncLedger,inPer,perLabel,filtered,VSEED,VK,VKL,VTY,vides,VF,inP,perLab,vSign,vBal,vHint,syncVides,vAlloc,vFiltered,allClientNames,livList,BRANDS,ESZ,brL,szL,EK,EKL,ESEED,partners,etr,EF,pName,pPrix,eIsVente,eNous,eNousAmt,eEffect,pAcc,perStart,addEtrOp,eOpsVi,eStock,stockOf,syncEtr,eRent,fer9s,FF,syncFer9,f9Filtered,f9Group,amers,AF,syncAmer,amFiltered,amGroup,bts,BF,BKL,syncBt,btFiltered,btDetail,btByLiv,btStock,GORD,todayISO,nextId,clients,staff,cliById,cliCode,cliResolve,CLI_ROWS,cliEntryLists,saveCliData,linkClients,cliCheckName,addClient,updateClient,mergeClients,cliSummary,cliHistory,ROLES,stById,stResolve,stByCamion,syncLivreurs,staffLists,saveStaffData,linkStaff,stCheckName,addStaff,renameEverywhere,updateStaff,mergeStaff,stSummary,cliMainLiv,applyPrefixes,fillClients,deps,DEPK,DEP_MODES,depDefPU,depEffect,addDep,delDep,getDeps,depDetail,DEF_ACH,pAch,stk,SS,SSL,T5,ETY,z5,tourStock,stockAll,remTrips,chgs,CHG_CATS,primeRemDef,remNames,chgVehicules,addChg,delChg,getChgs,setPaieChg,fours,ffacs,fpays,FOUR_ACT,fById,fCheck,addFour,updFour,facTotals,facCalc,saveFac,delFac,savePay,delPay,fourAcc,getFours,getFfacs,getFpays,COMPANY,dlP,bonT,bonNo,bonHTML,loadJs,libs,showPrev,openBon,downloadBon,exportCsv,alloc,CP,cpSync,openCr,showCr,crHTML,downloadCr,pdfFromHTML,paperOpen,paperHead,ptab,ptr,pkp,psig,pfoot,dOr,openVd,saveVd,delVd,openEt,etToggle,saveEt,delEt,addPartner,RP,openRp,rpSync,rpHTML,downloadRp,vdHTML,etHTML,saveCsv,csvq,exportVCsv,exportECsv,f9HTML,exportFCsv,amHTML,exportACsv,openBt,btToggle,btInfo,saveBt,delBt,avHTML,stHTML,exportBCsv,SK,skRow,skVals,openSk,skInfo,saveSk,delRem,delInv,remSent,stkHTML,printNow,printBon,printCr,printRp,remApplyBL,remDeclApply,payRemPrime,refresh,toast,getLang,setLang,saveTarifs,savePartners,saveTour,checkTour,deleteTour,getClients,getStaff,getJournal,getLedger,getVides,getPartners,getEtr,getFer9,getAmers,getBts,getStk};
+export {I18N,LANG,tr,catL,TYPES,typL,CAMIONS,LIVREURS,CATS,DEF_TARIFS,$,esc,fm,num,dfr,N,store,tarifs,payLab,DEN,bilTot,depBVal,depVal,blank,example,journal,cur,f9m,BS,bVal,btRow,LEG,RLs,calc,RL,opts,SEED,ledger,ck,F,balances,soldeHint,syncLedger,addCredit,inPer,perLabel,filtered,VSEED,VK,VKL,VTY,vides,VF,inP,perLab,vSign,vBal,vHint,syncVides,vAlloc,vFiltered,allClientNames,livList,BRANDS,ESZ,brL,szL,EK,EKL,ESEED,partners,etr,EF,pName,pPrix,eIsVente,eNous,eNousAmt,eEffect,pAcc,perStart,addEtrOp,eOpsVi,eStock,stockOf,syncEtr,eRent,fer9s,FF,syncFer9,f9Filtered,f9Group,amers,AF,syncAmer,amFiltered,amGroup,bts,BF,BKL,syncBt,btFiltered,btDetail,btByLiv,btStock,GORD,todayISO,nextId,clients,staff,cliById,cliCode,cliResolve,CLI_ROWS,cliEntryLists,saveCliData,linkClients,cliCheckName,addClient,updateClient,mergeClients,cliSummary,cliHistory,ROLES,stById,stResolve,stByCamion,syncLivreurs,staffLists,saveStaffData,linkStaff,stCheckName,addStaff,renameEverywhere,updateStaff,mergeStaff,stSummary,cliMainLiv,applyPrefixes,fillClients,deps,DEPK,DEP_MODES,depDefPU,depEffect,addDep,delDep,getDeps,depDetail,DEF_ACH,pAch,stk,SS,SSL,T5,ETY,z5,tourStock,invAnchors,afterInv,stockAll,addInv,remTrips,chgs,CHG_CATS,primeRemDef,remNames,chgVehicules,addChg,delChg,getChgs,setPaieChg,fours,ffacs,fpays,FOUR_ACT,fById,fCheck,addFour,updFour,facTotals,facCalc,saveFac,delFac,savePay,delPay,fourAcc,getFours,getFfacs,getFpays,QR_ECC_M,QR_ALIGN,qrRawModules,qrDataCw,qrRsDiv,qrMul,qrRsRem,qrEncode,qrSvg,COMPANY,dlP,bonT,bonNo,qrBase,qrBox,soldeChart,bonHTML,loadJs,libs,showPrev,openBon,downloadBon,exportCsv,alloc,CP,cpSync,openCr,showCr,crHTML,downloadCr,pdfFromHTML,paperOpen,paperHead,ptab,ptr,pkp,psig,pfoot,dOr,openVd,saveVd,delVd,openEt,etToggle,saveEt,delEt,addPartner,RP,openRp,rpSync,rpHTML,downloadRp,vdHTML,etHTML,saveCsv,csvq,exportVCsv,exportECsv,f9HTML,exportFCsv,amHTML,exportACsv,openBt,btToggle,btInfo,saveBt,delBt,avHTML,stHTML,exportBCsv,SK,skRow,skVals,openSk,skInfo,saveSk,delRem,delInv,remSent,stkHTML,printNow,printBon,printCr,printRp,remApplyBL,remDeclApply,payRemPrime,refresh,toast,getLang,setLang,saveTarifs,savePartners,saveTour,checkTour,deleteTour,getClients,getStaff,getJournal,getLedger,getVides,getPartners,getEtr,getFer9,getAmers,getBts,getStk};

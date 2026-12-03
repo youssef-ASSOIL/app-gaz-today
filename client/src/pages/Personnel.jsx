@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import * as E from '../engine/engine.js';
+import { Avatar } from '../components/Visual.jsx';
 import { t, fm, Num, Kpi, Btn, Pill, EmptyRow, Count, Lk, useForce, PeriodFilter } from '../components/ui.jsx';
 
 const P = { per: 'mois', jour: new Date().toISOString().slice(0, 10), mois: new Date().toISOString().slice(0, 7), annee: String(new Date().getFullYear()) };
@@ -48,7 +49,7 @@ function StaffForm({ s, onDone }) {
 
 export default function Personnel({ setCur }) {
   const force = useForce();
-  const [sel, setSel] = useState('');
+  const [sel, setSel] = useState(() => { const v = sessionStorage.getItem('gt_open_staff'); if (v) sessionStorage.removeItem('gt_open_staff'); return v || ''; });
   const [form, setForm] = useState(null);
   const [into, setInto] = useState('');
   const staff = E.getStaff();
@@ -133,7 +134,7 @@ export default function Personnel({ setCur }) {
             {rows.length ? rows.map(({ s, o }) => (
               <tr key={s.id}>
                 <td className="l"><span className="idb">{s.id}</span></td>
-                <td className="l"><Lk onClick={() => { setSel(s.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{s.nom}</Lk></td>
+                <td className="l"><span className="wav"><Avatar nom={s.nom} size={28} /><Lk onClick={() => { setSel(s.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{s.nom}</Lk></span></td>
                 <td className="l">{t('ro_' + s.role)}{s.pref ? <> · <span className="idb">{s.pref}</span></> : null}{s.camion ? <div className="note" style={{ margin: 0 }}>{s.camion}</div> : null}</td><td className="l">{s.tel || ''}</td>
                 <td><Num>{o.n}</Num></td><td><Num>{fm(o.gaz)}</Num></td><td><Num>{fm(o.net)}</Num></td><td><Num>{fm(o.verse)}</Num></td>
                 <td style={ecStyle(o.ecart)}><b><Num>{fm(o.ecart)}</Num></b></td>

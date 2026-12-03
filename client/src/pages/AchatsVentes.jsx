@@ -46,7 +46,7 @@ export default function AchatsVentes() {
             {rows.length ? rows.slice(0, 400).map((e) => (
               <tr key={e.id}>
                 <td className="l"><Num>{E.dfr(e.date)}</Num></td><td className="l">{e.livreur || '—'}</td>
-                <td className="l"><Pill cls={e.k === 'achat' ? 'pr2' : e.k === 'vente' ? 'pa' : 'po'}>{t(e.cr ? 'bkVC' : E.BKL[e.k])}</Pill></td>
+                <td className="l"><Pill cls={e.don ? 'pr2' : e.k === 'achat' ? 'pr2' : e.k === 'vente' ? 'pa' : 'po'}>{t(e.don ? 'bkDon' : e.cr ? 'bkVC' : E.BKL[e.k])}</Pill>{e.don && e.cl ? <small style={{ display: 'block', color: 'var(--mute)' }}>{t('donA')} {e.cl}</small> : null}</td>
                 <td className="l">{E.btDetail(e)}{e.cr ? <> · <b>{e.cl || '—'}</b> · {t('avRecu')} {fm(e.av)} · {t('resteCr')} <b style={{ color: '#C0392B' }}>{fm(e.reste)}</b></> : null}</td>
                 <td>{e.k === 'echange' ? '' : <Num>{fm(e.val)}</Num>}</td>
                 <td>{e.k === 'echange' ? '' : <Num>{fm(e.m)}</Num>}</td>

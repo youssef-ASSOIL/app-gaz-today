@@ -123,7 +123,7 @@ nbOp:'عملية',rEsp:'+ زيادات مستلمة (تبادل القنينات
 });
 Object.assign(I18N.fr,{
 tabSt:'Stock',stPl:'Pleines',stVi:'Vides',stDf:'Défectueuses',stRoute:'Dans la remorque (en attente)',stCli2:'Vides chez les clients',stTotE:'Total emballages',
-fInv:'Inventaire',fRemIn:'+ Reçues de la remorque',fTourOut:'− Sorties des camions (sortie − retour)',fTourVi:'+ Retour des tournées (après ventes et échanges)',fRemOut:'− Envoyées avec la remorque',fBt:'± Achats / ventes / échanges (hors tournées)',fEtrP:'± Échanges avec les partenaires (étrangères)',fTourDf:'+ Déclarées en tournée',stEq:'= Stock',
+fInv:'Inventaire',fRemIn:'+ Reçues de la remorque',fTourOut:'− Sorties des camions (sortie − retour)',fTourVi:'+ Retour des tournées (après ventes et échanges)',fRemOut:'− Envoyées avec la remorque',fBt:'± Achats / ventes / échanges (hors tournées)',fEtrP:'± Échanges avec les partenaires (étrangères)',stMoment:'Moment du comptage',crPour:'Crédit de',crPourMoi:'ce livreur',crPourL:'pour',addRO:'+ Recouvrement (crédit d’un autre livreur)',stDebut:'Début de journée (avant les tournées du jour)',stFin:'Fin de journée (après les tournées du jour)',stInvNote:'Le stock repart de ce comptage : les clôtures ou opérations datées d’avant ne le changent plus.',fTourDf:'+ Déclarées en tournée',stEq:'= Stock',
 remT:'Remorque — Jorf El Melha',remDep:'+ Départ remorque',remVal:'Valider l’arrivée',remName:'Remorque / chauffeur',envVi:'Vides envoyés',envDf:'Défectueuses envoyées',recPl:'Pleines reçues',bl:'N° BL / BC',dateDep:'Départ',dateRet:'Arrivée',
 enAtt:'En attente',stRecu:'Reçue',ecartRem:'Écart',coutAf:'Coût Afriquia estimé',noRem:'Aucun voyage de remorque.',delRem:'Annuler le départ',
 remNote:'Au départ, les vides et les défectueuses sortent du stock et restent « en attente ». À l’arrivée, validez : les pleines reçues entrent en stock.',
@@ -134,7 +134,7 @@ stFlow:'Détail du calcul',remHist:'Voyages de la remorque',remInfoDep:'Envoyé'
 });
 Object.assign(I18N.ar,{
 tabSt:'المخزون',stPl:'العامرة',stVi:'الفارغة',stDf:'المعيبة',stRoute:'في المقطورة (في الانتظار)',stCli2:'الفارغ عند الزبناء',stTotE:'مجموع الأغلفة',
-fInv:'الجرد',fRemIn:'+ المستلمة من المقطورة',fTourOut:'− خروج الشاحنات (خروج − مرتجع)',fTourVi:'+ الراجع من الجولات (من بعد البيع والتبدال)',fRemOut:'− المرسلة مع المقطورة',fBt:'± شراء / بيع / تبادل (من غير الجولات)',fEtrP:'± التبدال مع الشركاء (الطرونجي)',fTourDf:'+ المصرح بها في الجولة',stEq:'= المخزون',
+fInv:'الجرد',fRemIn:'+ المستلمة من المقطورة',fTourOut:'− خروج الشاحنات (خروج − مرتجع)',fTourVi:'+ الراجع من الجولات (من بعد البيع والتبدال)',fRemOut:'− المرسلة مع المقطورة',fBt:'± شراء / بيع / تبادل (من غير الجولات)',fEtrP:'± التبدال مع الشركاء (الطرونجي)',stMoment:'وقت الحساب',crPour:'الكريدي ديال',crPourMoi:'هاد الموزع',crPourL:'ديال',addRO:'+ خلاص كريدي ديال موزع آخر',stDebut:'بداية النهار (قبل جولات النهار)',stFin:'آخر النهار (من بعد جولات النهار)',stInvNote:'الستوك كيبدا من هاد الحساب: الكلوتورات والعمليات ديال قبل ما بقاوش كيبدلوه.',fTourDf:'+ المصرح بها في الجولة',stEq:'= المخزون',
 remT:'المقطورة — الجرف الملحة',remDep:'+ خروج المقطورة',remVal:'تأكيد الوصول',remName:'المقطورة / السائق',envVi:'الفارغ المرسل',envDf:'المعيب المرسل',recPl:'العامرة المستلمة',bl:'رقم الوصل',dateDep:'الخروج',dateRet:'الوصول',
 enAtt:'في الانتظار',stRecu:'مستلمة',ecartRem:'الفرق',coutAf:'كلفة أفريقيا التقديرية',noRem:'لا توجد رحلات للمقطورة.',delRem:'إلغاء الخروج',
 remNote:'عند الخروج، يخرج الفارغ والمعيب من المخزون ويبقى «في الانتظار». عند الوصول، أكد الاستلام: تدخل العامرة المستلمة إلى المخزون.',
@@ -152,7 +152,7 @@ saveBlocked:'Enregistrement bloqué — clients sans fiche : ',actifL:'Actif',in
 soldeCr:'Solde crédit',videsChez:'Vides chez lui',f9Tot:'Fer9',amTot:'L3amer',lastAct:'Dernière activité',histo:'Historique complet',
 crA:'Crédit accordé',crR:'Crédit recouvré',vd_laisse:'Vide laissé',vd_recup:'Vide récupéré',vd_pleine:'Pleine sans vide',f9:'Fer9',am:'L3amer',
 nbTours:'Tournées',ventesGaz:'Ventes gaz',netTot:'Net à verser',verseTot:'Versé',manqueTot:'Manque cumulé',excesTot:'Excédent cumulé',avances:'Avances salaire',crAcc:'Crédits accordés',crRec:'Crédits recouvrés',
-ro_livreur:'Livreur',ro_aide:'Aide',ro_chauffeur:'Chauffeur',ro_remorque:'Chauffeur remorque',ro_gerant:'Gérant',ro_autre:'Autre',fiche:'Fiche',saved:'Enregistré',
+ro_livreur:'Livreur',ro_aide:'Aide',ro_chauffeur:'Chauffeur',ro_remorque:'Chauffeur remorque',ro_gardien:'Gardien du dépôt (24h/24)',ro2_gardien:'Gardien (dépôt)',ro_gerant:'Gérant',ro_autre:'Autre',fiche:'Fiche',saved:'Enregistré',
 regNote:'Chaque client a un ID unique. Dans la clôture, choisissez toujours le client dans la liste : une faute de frappe ne crée plus un faux client. Pour corriger un nom, modifiez la fiche : le nom est corrigé partout. Deux fiches pour la même personne ? Fusionnez-les.',
 stNote:'Le suivi est calculé à partir des tournées enregistrées. Avances = dépenses « Avance salaire » dont le détail porte le nom de l’employé.'
 });
@@ -165,7 +165,7 @@ saveBlocked:'تم منع الحفظ — زبناء بدون بطاقة: ',actifL
 soldeCr:'رصيد الكريدي',videsChez:'الفارغ عنده',f9Tot:'الفرق',amTot:'العامر',lastAct:'آخر نشاط',histo:'السجل الكامل',
 crA:'كريدي ممنوح',crR:'كريدي مسترجع',vd_laisse:'فارغة متروكة',vd_recup:'فارغة مسترجعة',vd_pleine:'عامرة بلا فارغة',f9:'الفرق',am:'العامر',
 nbTours:'الجولات',ventesGaz:'مبيعات الغاز',netTot:'الصافي للدفع',verseTot:'المدفوع',manqueTot:'مجموع النقص',excesTot:'مجموع الزيادة',avances:'تسبيقات الأجر',crAcc:'الكريدي الممنوح',crRec:'الكريدي المسترجع',
-ro_livreur:'موزع',ro_aide:'مساعد',ro_chauffeur:'سائق',ro_remorque:'سائق الرموك',ro_gerant:'مسير',ro_autre:'آخر',fiche:'البطاقة',saved:'تم الحفظ',
+ro_livreur:'موزع',ro_aide:'مساعد',ro_chauffeur:'سائق',ro_remorque:'سائق الرموك',ro_gardien:'عساس الديبو (24/24)',ro2_gardien:'عساس (الديبو)',ro_gerant:'مسير',ro_autre:'آخر',fiche:'البطاقة',saved:'تم الحفظ',
 regNote:'لكل زبون معرف فريد. في إغلاق الجولة اختر الزبون دائماً من اللائحة: خطأ في الكتابة لن ينشئ زبوناً وهمياً. لتصحيح اسم عدّل البطاقة فيُصحَّح في كل مكان. بطاقتان لنفس الشخص؟ ادمجهما.',
 stNote:'يُحسب التتبع من الجولات المسجلة. التسبيقات = مصاريف «تسبيق الأجر» التي يحمل تفصيلها اسم المستخدم.'
 });
@@ -267,3 +267,9 @@ rdNote:'سائق المقطورة يملأ ورقته في هاتفه. أكد ا
 Object.assign(I18N.fr,{blRet:'Retenues (rendues, retour aux vides)',tabBL:'Bons Afriquia'});
 Object.assign(I18N.ar,{blRet:'المحتجزة (رجعات للخاوي)',tabBL:'وصولات أفريقيا'});
 Object.assign(I18N.fr,{cc_salaire:'Salaires / avances'});Object.assign(I18N.ar,{cc_salaire:'الأجور / التسبيقات'});
+
+Object.assign(I18N.fr,{rDon:'− Bouteilles complètes données (gaz, non payé)',bkDon:'Donnée gratuite',donGaz:'Gaz offert',donEmb:'Emballage perdu',addBDon:'+ Bouteille complète donnée',donA:'Donnée à',donNote:'Bouteille pleine + emballage donnés sans paiement et sans retour du vide : le gaz n’est pas réclamé au livreur ; l’emballage sort du stock. Coût compté dans les bénéfices.'});
+Object.assign(I18N.ar,{rDon:'− قنينات كاملة معطاة (الغاز، بلا خلاص)',bkDon:'معطاة فابور',donGaz:'الغاز المعطى',donEmb:'الحديد الضايع',addBDon:'+ قنينة كاملة معطاة',donA:'معطاة لـ',donNote:'قنينة عامرة + الحديد معطيين بلا خلاص وبلا ما يرجع الخاوي: الغاز ما كيتطلبش من الموزع؛ الحديد كيخرج من الستوك. الخسارة كتتحسب فـ الأرباح.'});
+
+Object.assign(I18N.fr,{qrScan:'Scannez pour ouvrir dans GazToday',soldeEvol:'Évolution du crédit',dueBy:'À régler avant le',dueLate:'En retard depuis le',dueTxt:'Montant à régler'});
+Object.assign(I18N.ar,{qrScan:'سكاني باش تحلها فـ GazToday',soldeEvol:'تطور الكريدي',dueBy:'خاصو يتخلص قبل',dueLate:'متأخر من',dueTxt:'المبلغ اللي خاصو يتخلص'});

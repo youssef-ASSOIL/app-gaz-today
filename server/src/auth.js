@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const ROLES = ['admin', 'gerant', 'livreur', 'remorque'];
+export const ROLES = ['admin', 'gerant', 'livreur', 'remorque', 'gardien'];
 const DAYS = 30;
 
 export function createAuth(dir) {

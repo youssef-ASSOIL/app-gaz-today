@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import * as E from '../engine/engine.js';
+import GardPanel from '../components/GardPanel.jsx';
 import { t, fm, Num, Kpi, Btn, Pill, EmptyRow, Count, useForce, gainColor } from '../components/ui.jsx';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -128,6 +129,7 @@ export default function Etrangers() {
 
   return (
     <div className="wrap2">
+      <GardPanel only={['ech']} />
       <section className="card">
         <div className="fbar">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 13, color: 'var(--mute)', fontWeight: 600, flex: '2 1 300px' }}>

@@ -36,8 +36,9 @@ function btRow(x){const d=[0,0,0,0];
  if(x.k==='echange'){let vi=0,vo=0,qi=0,qo=0;BS.forEach(t=>{const o=num((x.o||[])[t]),n=num((x.n||[])[t]);d[t]+=n-o;vi+=n*bVal(t);vo+=o*bVal(t);qi+=n;qo+=o});const p=Math.abs(num(x.p));return{k:'echange',d,val:vi-vo,m:p,p,gain:vi-vo+p,net:p,qi,qo}}
  const q=num(x.q),ty=+x.ty||0,val=q*bVal(ty),m=(x.m===''||x.m==null)?val:num(x.m);
  if(x.k==='achat'){d[ty]+=q;return{k:'achat',d,ty,q,val,m,gain:val-m,net:-m}}
- d[ty]-=q;const cr=!!x.cr,av=cr?Math.max(0,Math.min(num(x.av),m)):m;return{k:'vente',d,ty,q,val,m,gain:m-val,net:av,cr,av,reste:m-av,cl:cr?String(x.cl||'').trim():''}}
-const LEG=['bv','ba','br','be'],RLs=c=>RL.filter(l=>!LEG.includes(l[1])||Math.abs(c[l[1]]||0)>0.001);
+ d[ty]-=q;if(x.don){const gv=q*num(tarifs.gaz[ty]);return{k:'vente',don:1,d,ty,q,val,m:0,gv,gain:-val,net:-gv,cr:false,av:0,reste:0,cl:String(x.cl||'').trim(),to:String(x.cl||'').trim()}}
+ const cr=!!x.cr,av=cr?Math.max(0,Math.min(num(x.av),m)):m;return{k:'vente',d,ty,q,val,m,gain:m-val,net:av,cr,av,reste:m-av,cl:cr?String(x.cl||'').trim():''}}
+const LEG=['bv','ba','br','be','don'],RLs=c=>RL.filter(l=>!LEG.includes(l[1])||Math.abs(c[l[1]]||0)>0.001);
 function calc(t){
  const g=t.gaz.map((x,i)=>{const v=num(x.s)-num(x.r);return{v,m:(v-num(x.d))*tarifs.gaz[i]}});
  const gaz=g.reduce((a,x)=>a+x.m,0);
@@ -48,10 +49,10 @@ function calc(t){
  const dep=t.depenses.reduce((a,d)=>a+depVal(d),0);
  const f9=(t.fer9||[]).reduce((a,x)=>a+f9m(x),0),em=(t.etr||[]).reduce((a,x)=>a+num(x.m),0);
  const am=(t.amer||[]).reduce((a,x)=>a+num(x.q)*num(x.pu),0),amG=(t.amer||[]).reduce((a,x)=>a+num(x.q)*(tarifs.gaz[+x.ty]||0),0);
- const B2=(t.bt2||[]).map(btRow),ach=B2.filter(x=>x.k==='achat').reduce((a,x)=>a+x.m,0),esp=B2.filter(x=>x.k==='echange').reduce((a,x)=>a+x.p,0),ven=B2.filter(x=>x.k==='vente').reduce((a,x)=>a+x.net,0);
- const net=gaz-dep+bv-ba-br+be+cr-ca+f9+em+am-amG-ach+esp+ven,verse=num(t.vEsp)+num(t.vPie)+num(t.vChq)+num(t.vVir);
- return{g,gaz,bv,ba,br,be,ca,cr,cv,dep,f9,em,am,amG,ach,esp,ven,B2,net,verse,ecart:verse-net};
+ const B2=(t.bt2||[]).map(btRow),ach=B2.filter(x=>x.k==='achat').reduce((a,x)=>a+x.m,0),esp=B2.filter(x=>x.k==='echange').reduce((a,x)=>a+x.p,0),ven=B2.filter(x=>x.k==='vente'&&!x.don).reduce((a,x)=>a+x.net,0),don=-B2.filter(x=>x.don).reduce((a,x)=>a+x.net,0),donE=B2.filter(x=>x.don).reduce((a,x)=>a+x.val,0);
+ const net=gaz-dep+bv-ba-br+be+cr-ca+f9+em+am-amG-ach+esp+ven-don,verse=num(t.vEsp)+num(t.vPie)+num(t.vChq)+num(t.vVir);
+ return{g,gaz,bv,ba,br,be,ca,cr,cv,dep,f9,em,am,amG,ach,esp,ven,don,donE,B2,net,verse,ecart:verse-net};
 }
-const RL=[['rGaz','gaz'],['rDep','dep'],['rAch','ach'],['rVen','ven'],['rEsp','esp'],['rBV','bv'],['rBA','ba'],['rBR','br'],['rBE','be'],['rCR','cr'],['rCA','ca'],['rF9','f9'],['rEM','em'],['rAM','am'],['rAMG','amG']];
+const RL=[['rGaz','gaz'],['rDep','dep'],['rDon','don'],['rAch','ach'],['rVen','ven'],['rEsp','esp'],['rBV','bv'],['rBA','ba'],['rBR','br'],['rBE','be'],['rCR','cr'],['rCA','ca'],['rF9','f9'],['rEM','em'],['rAM','am'],['rAMG','amG']];
 const opts=(list,sel,lab)=>list.map(x=>`<option value="${esc(x)}"${x===sel?' selected':''}>${esc(lab?lab(x):x)}</option>`).join('');
 
