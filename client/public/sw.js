@@ -2,8 +2,8 @@
    - pages : réseau d'abord (toujours la dernière version), sinon la copie gardée
    - fichiers /assets/ (noms avec empreinte) et images : copie gardée d'abord
    - /api : jamais mis en cache (les données passent par la file d'attente hors ligne de l'application) */
-const V = 'gt-v3';
-const SHELL = ['/', '/logo.webp', '/manifest.webmanifest', '/icon-192.png', '/maroc-bg.png?v=2'];
+const V = 'gt-v9';
+const SHELL = ['/', '/logo.webp', '/manifest.webmanifest', '/icon-192.png', '/fond.webp?v=1'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));

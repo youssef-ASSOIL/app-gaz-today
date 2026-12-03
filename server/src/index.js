@@ -457,7 +457,7 @@ app.post('/api/restore', only('admin'), async (req, res) => {
 const dist = path.join(__dirname, '..', '..', 'client', 'dist');
 if (fs.existsSync(dist)) {
   // index.html jamais en cache (sinon un téléphone garde l'ancienne version après « npm run build »)
-  app.use(express.static(dist, { setHeaders: (res, f) => { if (f.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache'); } }));
+  app.use(express.static(dist, { setHeaders: (res, f) => { if (f.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache'); if (f.endsWith('.svg')) res.setHeader('Content-Type', 'image/svg+xml'); } }));
   app.get(/^(?!\/api).*/, (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(dist, 'index.html')); });
 }
 
